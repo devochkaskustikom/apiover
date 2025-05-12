@@ -1,0 +1,2908 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Copyright (C) 2007-2018 by IndependentIP BV
+
+    The standard defined by the XML schema in this file is the property
+    of IndependentIP BV. License is granted to freely
+    distribute the schema and to implement the standard, provided that
+    you: 1) Retain this copyright notice and license unchanged. 2) Clearly
+    identify any modifications to the schema as your own
+
+-->
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" version="1.5"
+            xmlns:iso3166a2="http://fugamusic.com/docs/ingestion/iso3166"
+            xmlns:iso6391="http://fugamusic.com/docs/ingestion/iso6391"
+            elementFormDefault="qualified">
+  <xsd:import namespace="http://fugamusic.com/docs/ingestion/iso3166"
+              schemaLocation="http://fugamusic.com/docs/ingestion/iso3166.xsd"/>
+  <xsd:import namespace="http://fugamusic.com/docs/ingestion/iso6391"
+              schemaLocation="http://fugamusic.com/docs/ingestion/iso6391.xsd"/>
+
+  <xsd:element name="ingestion">
+    <xsd:complexType>
+      <xsd:annotation>
+        <xsd:documentation>
+          The top-level element. It contains the required action and the album metadata.
+        </xsd:documentation>
+      </xsd:annotation>
+      <xsd:all>
+        <xsd:element name="action">
+          <xsd:annotation>
+            <xsd:documentation>
+              Action to be performed with the album. Can be either insert or update.
+            </xsd:documentation>
+          </xsd:annotation>
+          <xsd:simpleType>
+            <xsd:restriction base="xsd:string">
+              <xsd:enumeration value="INSERT"></xsd:enumeration>
+              <xsd:enumeration value="UPDATE"></xsd:enumeration>
+            </xsd:restriction>
+          </xsd:simpleType>
+        </xsd:element>
+        <xsd:element name="album">
+          <xsd:complexType>
+            <xsd:all>
+              <xsd:element name="album_notes" type="xsd:string" maxOccurs="1" minOccurs="0">
+                <xsd:annotation>
+                  <xsd:documentation>
+                    Additional information included with the album, such as recording notes etc.
+                  </xsd:documentation>
+                </xsd:annotation>
+              </xsd:element>
+              <xsd:element name="alternate_genre" type="genre_type" maxOccurs="1" minOccurs="0">
+                <xsd:annotation>
+                  <xsd:documentation>
+                    Alternate genre associated with the album. This needs to be different from the main genre.
+                  </xsd:documentation>
+                </xsd:annotation>
+              </xsd:element>
+              <xsd:element name="alternate_subgenre" type="xsd:string" maxOccurs="1" minOccurs="0">
+                <xsd:annotation>
+                  <xsd:documentation>
+                    An additional qualifier to alternate genre.
+                  </xsd:documentation>
+                </xsd:annotation>
+              </xsd:element>
+              <xsd:element name="attachments" maxOccurs="1" minOccurs="0">
+                <xsd:annotation>
+                  <xsd:documentation>
+                    The list of the attachments belonging to this album. Attachments are any files that the content owner wants to distribute with the product, such as artist's biography, banners, etc.
+                  </xsd:documentation>
+                </xsd:annotation>
+                <xsd:complexType>
+                  <xsd:sequence>
+                    <xsd:element name="attachment" type="attachment_type" maxOccurs="unbounded"/>
+                  </xsd:sequence>
+                </xsd:complexType>
+              </xsd:element>
+              <xsd:element name="c_line_text" type="xsd:string" maxOccurs="1" minOccurs="1">
+                <xsd:annotation>
+                  <xsd:documentation>
+                    The text of the copyright notice indicating the owner of the copy rights of the album.
+                  </xsd:documentation>
+                </xsd:annotation>
+              </xsd:element>
+              <xsd:element name="c_line_year" type="year" maxOccurs="1" minOccurs="1">
+                <xsd:annotation>
+                  <xsd:documentation>
+                    The year of the copyright notice for this album.
+                  </xsd:documentation>
+                </xsd:annotation>
+              </xsd:element>
+              <xsd:element name="catalog_number" maxOccurs="1" minOccurs="1">
+                <xsd:annotation>
+                  <xsd:documentation>
+                    The label's unique identifier for the release.
+                  </xsd:documentation>
+                </xsd:annotation>
+                <xsd:simpleType>
+                  <xsd:restriction base="xsd:string">
+                    <xsd:minLength value="0"/>
+                  </xsd:restriction>
+                </xsd:simpleType>
+              </xsd:element>
+              <xsd:element name="supplier" maxOccurs="1" minOccurs="0">
+                <xsd:annotation>
+                  <xsd:documentation>
+                    Name of the supplier of this release
+                  </xsd:documentation>
+                </xsd:annotation>
+                <xsd:simpleType>
+                  <xsd:restriction base="xsd:string">
+                    <xsd:minLength value="1"/>
+                  </xsd:restriction>
+                </xsd:simpleType>
+              </xsd:element>
+              <xsd:element name="cover_art" maxOccurs="1" minOccurs="1">
+                <xsd:annotation>
+                  <xsd:documentation>
+                    An element containing details about the artwork of this album.
+                  </xsd:documentation>
+                </xsd:annotation>
+                <xsd:complexType>
+                  <xsd:all>
+                    <xsd:element name="image" maxOccurs="1" minOccurs="1">
+                      <xsd:complexType>
+                        <xsd:sequence>
+                          <xsd:element name="file" type="file_type" maxOccurs="1" minOccurs="1"/>
+                        </xsd:sequence>
+                      </xsd:complexType>
+                    </xsd:element>
+                  </xsd:all>
+                </xsd:complexType>
+              </xsd:element>
+              <xsd:element name="consumer_release_date" type="xsd:date" maxOccurs="1" minOccurs="1">
+                <xsd:annotation>
+                  <xsd:documentation>
+                    The date the release may be sold to the public. When there is a schedule tag, this date is ignored and the one from the schedule tag is taken.
+                  </xsd:documentation>
+                </xsd:annotation>
+              </xsd:element>
+              <xsd:element name="fuga_id" type="xsd:integer" maxOccurs="1" minOccurs="0">
+                <xsd:annotation>
+                  <xsd:documentation>
+                    ID of the album in FUGA that should be updated (leave out if this is an insert).
+                  </xsd:documentation>
+                </xsd:annotation>
+              </xsd:element>
+              <xsd:element name="label" type="xsd:string" maxOccurs="1" minOccurs="1">
+                <xsd:annotation>
+                  <xsd:documentation>
+                    The Label that put out the release.
+                  </xsd:documentation>
+                </xsd:annotation>
+              </xsd:element>
+              <xsd:element name="label_identifiers" minOccurs="0">
+                <xsd:annotation>
+                  <xsd:documentation>
+                    The label identifiers for this release's label
+                  </xsd:documentation>
+                </xsd:annotation>
+                <xsd:complexType>
+                  <xsd:sequence>
+                    <xsd:element name="label_identifier" maxOccurs="unbounded" minOccurs="0">
+                      <xsd:annotation>
+                        <xsd:documentation>
+                          A label identifier issued by a specific organization for this release's label
+                        </xsd:documentation>
+                      </xsd:annotation>
+                      <xsd:complexType>
+                        <xsd:sequence>
+                          <xsd:element name="identifier">
+                            <xsd:annotation>
+                              <xsd:documentation>
+                                The identifier value for this given identifier
+                              </xsd:documentation>
+                            </xsd:annotation>
+                          </xsd:element>
+                          <xsd:element name="issuing_organization_id" type="xsd:integer">
+                            <xsd:annotation>
+                              <xsd:documentation>
+                                The ID of the organization this custom identifier has been issued by
+                              </xsd:documentation>
+                            </xsd:annotation>
+                          </xsd:element>
+                        </xsd:sequence>
+                      </xsd:complexType>
+                    </xsd:element>
+                  </xsd:sequence>
+                </xsd:complexType>
+              </xsd:element>
+              <xsd:element name="main_genre" type="genre_type" maxOccurs="1" minOccurs="1">
+                <xsd:annotation>
+                  <xsd:documentation>
+                    Main genre associated with the album.
+                  </xsd:documentation>
+                </xsd:annotation>
+              </xsd:element>
+              <xsd:element name="main_subgenre" type="xsd:string" maxOccurs="1" minOccurs="0">
+                <xsd:annotation>
+                  <xsd:documentation>
+                    Additional qualifier to the main genre.
+                  </xsd:documentation>
+                </xsd:annotation>
+              </xsd:element>
+              <xsd:element name="display_artist" type="xsd:string" minOccurs="0">
+                <xsd:annotation>
+                  <xsd:documentation>
+                    The display artist, only to be used for non-standard display artists like 'A vs. B'
+                  </xsd:documentation>
+                </xsd:annotation>
+              </xsd:element>
+              <xsd:element name="name" maxOccurs="1" minOccurs="1">
+                <xsd:annotation>
+                  <xsd:documentation>
+                    The title of the album.
+                  </xsd:documentation>
+                </xsd:annotation>
+                <xsd:simpleType>
+                  <xsd:restriction base="xsd:string">
+                    <xsd:minLength value="1"/>
+                  </xsd:restriction>
+                </xsd:simpleType>
+              </xsd:element>
+              <xsd:element name="p_line_text" type="xsd:string" maxOccurs="1" minOccurs="1">
+                <xsd:annotation>
+                  <xsd:documentation>
+                    The text indicating the owner of the publishing rights.
+                  </xsd:documentation>
+                </xsd:annotation>
+              </xsd:element>
+              <xsd:element name="p_line_year" type="year" maxOccurs="1" minOccurs="1">
+                <xsd:annotation>
+                  <xsd:documentation>
+                    The year of the publishing rights of this release.
+                  </xsd:documentation>
+                </xsd:annotation>
+              </xsd:element>
+              <xsd:element name="catalog_tier" maxOccurs="1" minOccurs="0">
+                <xsd:annotation>
+                  <xsd:documentation>
+                    The catalog tier of the product
+                  </xsd:documentation>
+                </xsd:annotation>
+                <xsd:simpleType>
+                  <xsd:restriction base="xsd:string">
+                    <xsd:enumeration value="BUDGET"></xsd:enumeration>
+                    <xsd:enumeration value="BACK"></xsd:enumeration>
+                    <xsd:enumeration value="MID"></xsd:enumeration>
+                    <xsd:enumeration value="FRONT"></xsd:enumeration>
+                    <xsd:enumeration value="PREMIUM"></xsd:enumeration>
+                  </xsd:restriction>
+                </xsd:simpleType>
+
+              </xsd:element>
+              <xsd:element name="language" type="iso6391:language_code" maxOccurs="1" minOccurs="0">
+                <xsd:annotation>
+                  <xsd:documentation>
+                    The language of the metadata of the product, defaults to English (EN)
+                  </xsd:documentation>
+                </xsd:annotation>
+              </xsd:element>
+              <xsd:element name="original_release_date" type="xsd:date" maxOccurs="1" minOccurs="0">
+                <xsd:annotation>
+                  <xsd:documentation>
+                    The date the release was originally released to the public.
+                  </xsd:documentation>
+                </xsd:annotation>
+              </xsd:element>
+              <xsd:element ref="parental_advisory" maxOccurs="1" minOccurs="0">
+                <xsd:annotation>
+                  <xsd:documentation>
+                    Set to 'true' if the album has sensitive content.
+                  </xsd:documentation>
+                </xsd:annotation>
+              </xsd:element>
+              <xsd:element name="pricings" maxOccurs="1" minOccurs="0">
+                <xsd:annotation>
+                  <xsd:documentation>
+                    The list of the pricing information for a specific DSP and territory.
+                  </xsd:documentation>
+                </xsd:annotation>
+                <xsd:complexType>
+                  <xsd:sequence>
+                    <xsd:element name="pricing" type="pricing_type" maxOccurs="unbounded"/>
+                  </xsd:sequence>
+                </xsd:complexType>
+              </xsd:element>
+              <xsd:element name="pricing_intervals" maxOccurs="1" minOccurs="0">
+                <xsd:annotation>
+                  <xsd:documentation>
+                    The list of the pricing interval information for a specific DSP and territory.
+                  </xsd:documentation>
+                </xsd:annotation>
+                <xsd:complexType>
+                  <xsd:sequence>
+                    <xsd:element name="pricing_interval" type="pricing_interval_type" maxOccurs="unbounded"/>
+                  </xsd:sequence>
+                </xsd:complexType>
+              </xsd:element>
+              <xsd:element ref="primary_artist" maxOccurs="1" minOccurs="1">
+                <xsd:annotation>
+                  <xsd:documentation>
+                    An element containing details of the primary artist for this album.
+                  </xsd:documentation>
+                </xsd:annotation>
+              </xsd:element>
+              <xsd:element name="additional_artists" minOccurs="0" maxOccurs="1">
+                <xsd:annotation>
+                  <xsd:documentation>
+                    An element containing any additional artists (primary or featuring).
+                  </xsd:documentation>
+                </xsd:annotation>
+                <xsd:complexType>
+                  <xsd:sequence>
+                    <xsd:element ref="artist" minOccurs="0" maxOccurs="unbounded"/>
+                  </xsd:sequence>
+                </xsd:complexType>
+              </xsd:element>
+              <xsd:element name="recording_year" type="year" minOccurs="0" maxOccurs="1">
+                <xsd:annotation>
+                  <xsd:documentation>
+                    The year this albums has been recorded.
+                  </xsd:documentation>
+                </xsd:annotation>
+              </xsd:element>
+              <xsd:element ref="recording_location" maxOccurs="1" minOccurs="0">
+                <xsd:annotation>
+                  <xsd:documentation>
+                    The location where this album has been recorded.
+                  </xsd:documentation>
+                </xsd:annotation>
+              </xsd:element>
+              <xsd:element name="redeliveries" type="redeliveries_type" maxOccurs="1" minOccurs="0">
+                <xsd:annotation>
+                  <xsd:documentation>
+                    An element containing details about whether the product should be redelivered and to which organizations. Only valid for an update.
+                  </xsd:documentation>
+                </xsd:annotation>
+              </xsd:element>
+              <xsd:element name="release_format_type" maxOccurs="1" minOccurs="1">
+                <xsd:annotation>
+                  <xsd:documentation>
+                    The format of the digital recording.
+                  </xsd:documentation>
+                </xsd:annotation>
+                <xsd:simpleType>
+                  <xsd:restriction base="xsd:string">
+                    <xsd:enumeration value="ALBUM"></xsd:enumeration>
+                    <xsd:enumeration value="SINGLE"></xsd:enumeration>
+                    <xsd:enumeration value="EP"></xsd:enumeration>
+                    <xsd:enumeration value="BOXSET"></xsd:enumeration>
+                  </xsd:restriction>
+                </xsd:simpleType>
+              </xsd:element>
+              <xsd:element name="release_version" type="xsd:string" minOccurs="0">
+                <xsd:annotation>
+                  <xsd:documentation>
+                    Special information about the release, for example information about the exclusivity, territory or pre-release version information.
+                  </xsd:documentation>
+                </xsd:annotation>
+              </xsd:element>
+              <xsd:element name="territories" maxOccurs="1" minOccurs="1">
+                <xsd:annotation>
+                  <xsd:documentation>
+                    A Composite containing the information about the territories a release is licensed for.
+                  </xsd:documentation>
+                </xsd:annotation>
+                <xsd:complexType>
+                  <xsd:sequence>
+                    <xsd:element name="territory" type="iso3166a2:territory_code" maxOccurs="unbounded" minOccurs="1">
+                      <xsd:annotation>
+                        <xsd:documentation>
+                          A Territory in which the release is licensed for (represented by an ISO 3166-1 territory code). -- Note; the territory AN is obsolete.
+                        </xsd:documentation>
+                      </xsd:annotation>
+                    </xsd:element>
+                  </xsd:sequence>
+                </xsd:complexType>
+              </xsd:element>
+              <xsd:element name="total_discs" type="xsd:nonNegativeInteger" maxOccurs="1" minOccurs="1">
+                <xsd:annotation>
+                  <xsd:documentation>
+                    Number of discs this album consists of.
+                  </xsd:documentation>
+                </xsd:annotation>
+              </xsd:element>
+              <xsd:element name="extra1" type="xsd:string" minOccurs="0">
+                <xsd:annotation>
+                  <xsd:documentation>
+                    An extra field
+                  </xsd:documentation>
+                </xsd:annotation>
+              </xsd:element>
+              <xsd:element name="extra2" type="xsd:string" minOccurs="0">
+                <xsd:annotation>
+                  <xsd:documentation>
+                    An extra field
+                  </xsd:documentation>
+                </xsd:annotation>
+              </xsd:element>
+              <xsd:element name="extra3" type="xsd:string" minOccurs="0">
+                <xsd:annotation>
+                  <xsd:documentation>
+                    An extra field
+                  </xsd:documentation>
+                </xsd:annotation>
+              </xsd:element>
+              <xsd:element name="extra4" type="xsd:string" minOccurs="0">
+                <xsd:annotation>
+                  <xsd:documentation>
+                    An extra field
+                  </xsd:documentation>
+                </xsd:annotation>
+              </xsd:element>
+              <xsd:element name="extra5" type="xsd:string" minOccurs="0">
+                <xsd:annotation>
+                  <xsd:documentation>
+                    An extra field
+                  </xsd:documentation>
+                </xsd:annotation>
+              </xsd:element>
+              <xsd:element name="extra6" type="xsd:string" minOccurs="0">
+                <xsd:annotation>
+                  <xsd:documentation>
+                    An extra field
+                  </xsd:documentation>
+                </xsd:annotation>
+              </xsd:element>
+              <xsd:element name="extra7" type="xsd:string" minOccurs="0">
+                <xsd:annotation>
+                  <xsd:documentation>
+                    An extra field
+                  </xsd:documentation>
+                </xsd:annotation>
+              </xsd:element>
+              <xsd:element name="extra8" type="xsd:string" minOccurs="0">
+                <xsd:annotation>
+                  <xsd:documentation>
+                    An extra field
+                  </xsd:documentation>
+                </xsd:annotation>
+              </xsd:element>
+              <xsd:element name="extra9" type="xsd:date" minOccurs="0">
+                <xsd:annotation>
+                  <xsd:documentation>
+                    An extra field
+                  </xsd:documentation>
+                </xsd:annotation>
+              </xsd:element>
+              <xsd:element name="extra10" type="xsd:date" minOccurs="0">
+                <xsd:annotation>
+                  <xsd:documentation>
+                    An extra field
+                  </xsd:documentation>
+                </xsd:annotation>
+              </xsd:element>
+              <xsd:element name="translations" type="product_translations" minOccurs="0"/>
+              <xsd:element name="compilation" type="xsd:boolean" maxOccurs="1" minOccurs="0">
+                <xsd:annotation>
+                  <xsd:documentation>
+                    Set to true to mark this product as a compilation.
+                  </xsd:documentation>
+                </xsd:annotation>
+              </xsd:element>
+              <xsd:element name="tracks" maxOccurs="1" minOccurs="1">
+                <xsd:annotation>
+                  <xsd:documentation>
+                    The list of the tracks belonging to this album.
+                  </xsd:documentation>
+                </xsd:annotation>
+                <xsd:complexType>
+                  <xsd:sequence>
+                    <xsd:choice maxOccurs="unbounded">
+                      <xsd:element name="track">
+                        <xsd:complexType>
+                          <xsd:annotation>
+                            <xsd:documentation>Element describing one track of an album.</xsd:documentation>
+                          </xsd:annotation>
+                          <xsd:all>
+                            <xsd:element name="update_existing_asset" type="xsd:boolean" maxOccurs="1" minOccurs="0">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  Set to true if this track already exists in your fuga catalog and you want to update the metadata for this track.
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element name="allow_preorder_preview" type="xsd:boolean" maxOccurs="1" minOccurs="0">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  Allow previews during the pre-order period
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element name="alternate_genre" type="genre_type" maxOccurs="1" minOccurs="0">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  Alternate genre associated with the track. This needs to be different from the main genre.
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element name="alternate_subgenre" type="xsd:string" maxOccurs="1" minOccurs="0">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  Additional qualifier to alternate genre of the track.
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element name="available_separately" type="xsd:boolean" maxOccurs="1" minOccurs="1">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  Set to 'true' if and only if the track may be sold as a single.
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element name="contributors" minOccurs="0">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  List of contributing artists of this track.
+                                </xsd:documentation>
+                              </xsd:annotation>
+                              <xsd:complexType>
+                                <xsd:sequence>
+                                  <xsd:element ref="contributor" minOccurs="0" maxOccurs="unbounded">
+                                  </xsd:element>
+                                </xsd:sequence>
+                              </xsd:complexType>
+                            </xsd:element>
+                            <xsd:element name="isrc_code" type="isrc_code_type" maxOccurs="1" minOccurs="1">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  The unique ISRC code assigned to the track.
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element name="language" type="iso6391:language_code" maxOccurs="1" minOccurs="0">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  The language of the metadata of the track, defaults to English (EN)
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element name="audio_locale" type="iso6391:audio_locale" maxOccurs="1" minOccurs="0">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  The language of the audio of the track
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element name="lyrics" type="xsd:string" maxOccurs="1" minOccurs="0">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  Multi-line lyrics.
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element name="main_genre" type="genre_type" maxOccurs="1" minOccurs="1">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  Main genre of the track.
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element name="main_subgenre" type="xsd:string" maxOccurs="1" minOccurs="0">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  An additional qualifier to main genre of the track.
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element name="name" maxOccurs="1" minOccurs="1">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  The title of the track.
+                                </xsd:documentation>
+                              </xsd:annotation>
+                              <xsd:simpleType>
+                                <xsd:restriction base="xsd:string">
+                                  <xsd:minLength value="1"/>
+                                </xsd:restriction>
+                              </xsd:simpleType>
+                            </xsd:element>
+                            <xsd:element name="on_disc" type="xsd:nonNegativeInteger" maxOccurs="1" minOccurs="1">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  Indicates on which disc this track is located on.
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element ref="parental_advisory" maxOccurs="1" minOccurs="1">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  Set to 'true' if the track contains sensitive content.
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element ref="preorder_type" maxOccurs="1" minOccurs="0">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  Designates the pre-order type. See the documentation of this type for more info.
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element name="preview_length"
+                                         type="xsd:nonNegativeInteger" maxOccurs="1" minOccurs="0">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  The duration of the preview given in seconds.
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element name="preview_start"
+                                         type="xsd:nonNegativeInteger" maxOccurs="1" minOccurs="0">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  The number of seconds into the track at which to start the preview.
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element ref="primary_artist" maxOccurs="1" minOccurs="1">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  Details of the primary artist for this track.
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element name="additional_artists" minOccurs="0" maxOccurs="1">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  An element containing any additional artists (primary or featuring).
+                                </xsd:documentation>
+                              </xsd:annotation>
+                              <xsd:complexType>
+                                <xsd:sequence>
+                                  <xsd:element ref="artist" minOccurs="0" maxOccurs="unbounded"/>
+                                </xsd:sequence>
+                              </xsd:complexType>
+                            </xsd:element>
+                            <xsd:element name="display_artist" type="xsd:string" minOccurs="0">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  The display artist, only to be used for non-standard display artists like 'A vs. B'
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element name="publishers" maxOccurs="1" minOccurs="0">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  List of publishers of this track.
+                                </xsd:documentation>
+                              </xsd:annotation>
+                              <xsd:complexType>
+                                <xsd:sequence minOccurs="0">
+                                  <xsd:element ref="publisher" maxOccurs="unbounded"/>
+                                </xsd:sequence>
+                              </xsd:complexType>
+                            </xsd:element>
+                            <xsd:element name="recording_year" type="year" minOccurs="0" maxOccurs="1">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  The recording year for the track.
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element ref="recording_location" maxOccurs="1" minOccurs="0">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  The recording location for the track.
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element name="redeliveries_of_associated" type="redeliveries_type" maxOccurs="1"
+                                         minOccurs="0">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  An element containing details about whether other products associated with this track should be redelivered and to which organizations. Only valid for an update.
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element name="rights_contract_begin_date" type="xsd:date" maxOccurs="1" minOccurs="0">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  The date at which the rights to the track began.
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element name="rights_holder_name" type="xsd:string" maxOccurs="1" minOccurs="0">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  The name of the party that exclusively control the rights to the track.
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element name="rights_ownership_name" type="xsd:string" maxOccurs="1" minOccurs="0">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  The name of the party that own the rights to the track.
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element name="country_of_commissioning" type="xsd:string" maxOccurs="1" minOccurs="0">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  The country in which the Original Copyright Owner (the party that made the recording of the track) is principally established.
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element name="country_of_recording" type="xsd:string" maxOccurs="1" minOccurs="0">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  The name of the country the track was recorded in.
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element name="p_line_text" type="xsd:string" maxOccurs="1" minOccurs="0">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  The text indicating the owner of the publishing rights.
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element name="p_line_year" type="year" maxOccurs="1" minOccurs="0">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  The year of the publishing rights of this track.
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element name="catalog_tier" maxOccurs="1" minOccurs="0">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  The catalog tier of the track
+                                </xsd:documentation>
+                              </xsd:annotation>
+                              <xsd:simpleType>
+                                <xsd:restriction base="xsd:string">
+                                  <xsd:enumeration value="FREE"></xsd:enumeration>
+                                  <xsd:enumeration value="BACK"></xsd:enumeration>
+                                  <xsd:enumeration value="MID"></xsd:enumeration>
+                                  <xsd:enumeration value="FRONT"></xsd:enumeration>
+                                </xsd:restriction>
+                              </xsd:simpleType>
+
+                            </xsd:element>
+                            <xsd:element ref="resources" maxOccurs="1" minOccurs="0">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  A complex type describing physical resources made during a FUGA delivery.
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element name="extra1" type="xsd:string" minOccurs="0">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  An extra field
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element name="extra2" type="xsd:string" minOccurs="0">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  An extra field
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element name="extra3" type="xsd:string" minOccurs="0">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  An extra field
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element name="extra4" type="xsd:string" minOccurs="0">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  An extra field
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element name="extra5" type="xsd:string" minOccurs="0">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  An extra field
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element name="extra6" type="xsd:string" minOccurs="0">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  An extra field
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element name="extra7" type="xsd:string" minOccurs="0">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  An extra field
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element name="extra8" type="xsd:string" minOccurs="0">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  An extra field
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element name="extra9" type="xsd:date" minOccurs="0">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  An extra field
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element name="extra10" type="xsd:date" minOccurs="0">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  An extra field
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element name="translations" type="track_translations" minOccurs="0"/>
+                            <xsd:element name="sequence_number"
+                                         type="xsd:nonNegativeInteger" maxOccurs="1" minOccurs="1">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  The sequence number of the track within the album.
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element name="track_notes" type="xsd:string" maxOccurs="1" minOccurs="0">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  Multi-line description of the track.
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element name="track_version" type="xsd:string" maxOccurs="1" minOccurs="0">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  The version of the track when released in more than one version. For example, Dance Mix or Radio Edit.
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element name="usage_rights" maxOccurs="1" minOccurs="0">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  The list of the usage rights for this track.
+                                </xsd:documentation>
+                              </xsd:annotation>
+                              <xsd:complexType>
+                                <xsd:sequence>
+                                  <xsd:element name="usage_right" type="usage_right_type" maxOccurs="unbounded"/>
+                                </xsd:sequence>
+                              </xsd:complexType>
+                            </xsd:element>
+                            <xsd:element name="rights_claim" type="rights_claim" maxOccurs="1" minOccurs="0">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  The rights claim for this track
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element name="mfit_email_address" type="xsd:string" maxOccurs="1" minOccurs="0">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  DEPRECATED: The email address linked to Apple Digital Master (Mastered for iIunes) purposes.
+                                  Deprecated in favor of the &lt;audio_adm&gt; method.
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                          </xsd:all>
+                        </xsd:complexType>
+                      </xsd:element>
+                      <xsd:element name="classical_track">
+                        <xsd:complexType>
+                          <xsd:annotation>
+                            <xsd:documentation>Element describing one classical track of an album.</xsd:documentation>
+                          </xsd:annotation>
+                          <xsd:all>
+                            <xsd:element name="update_existing_asset" type="xsd:boolean" maxOccurs="1" minOccurs="0">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  Set to true if this classical track already exists in your FUGA catalog and you want to update the metadata for this classical track.
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element name="allow_preorder_preview" type="xsd:boolean" maxOccurs="1" minOccurs="0">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  Allow previews during the pre-order period
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element name="alternate_genre" type="genre_type" maxOccurs="1" minOccurs="0">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  Alternate genre associated with the track. This needs to be different from the main genre.
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element name="alternate_subgenre" type="xsd:string" maxOccurs="1" minOccurs="0">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  Additional qualifier to alternate genre of the track.
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element name="available_separately" type="xsd:boolean" maxOccurs="1" minOccurs="1">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  Set to 'true' if and only if the track may be sold as a single.
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element name="classical_catalog" type="xsd:string" maxOccurs="1" minOccurs="0">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  The classical catalog designation for this track
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element name="contributors" minOccurs="0">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  List of contributing artists of this track.
+                                </xsd:documentation>
+                              </xsd:annotation>
+                              <xsd:complexType>
+                                <xsd:sequence>
+                                  <xsd:element ref="contributor" minOccurs="1" maxOccurs="unbounded">
+                                  </xsd:element>
+                                </xsd:sequence>
+                              </xsd:complexType>
+                            </xsd:element>
+                            <xsd:element name="display_title" type="xsd:string" maxOccurs="1" minOccurs="0">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  The optional display title. Use only if you want to override the standard one which is based on work and movement.
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element name="isrc_code" type="isrc_code_type" maxOccurs="1" minOccurs="1">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  The unique ISRC code assigned to the track.
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element name="language" type="iso6391:language_code" maxOccurs="1" minOccurs="0">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  The language of the metadata of the classical track, defaults to English (EN)
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element name="audio_locale" type="iso6391:audio_locale" maxOccurs="1" minOccurs="0">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  The language of the audio of the classical track
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element name="lyrics" type="xsd:string" maxOccurs="1" minOccurs="0">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  Multi-line lyrics.
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element name="main_subgenre" type="xsd:string" maxOccurs="1" minOccurs="0">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  An additional qualifier to main genre of the track.
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element name="movement" type="xsd:string" maxOccurs="1" minOccurs="0">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  The movement title of the track.
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element name="movement_number"
+                                         type="xsd:nonNegativeInteger" maxOccurs="1" minOccurs="0">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  The optional sequence number of the movement within the work.
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element name="key" maxOccurs="1" minOccurs="0">
+                              <xsd:annotation>
+                                <xsd:documentation>The key of this classical track.</xsd:documentation>
+                              </xsd:annotation>
+                              <xsd:simpleType>
+                                <xsd:restriction base="xsd:string">
+                                  <xsd:enumeration value="A_MAJOR"/>
+                                  <xsd:enumeration value="A_MINOR"/>
+                                  <xsd:enumeration value="A_FLAT_MAJOR"/>
+                                  <xsd:enumeration value="B_FLAT_MAJOR"/>
+                                  <xsd:enumeration value="B_FLAT_MINOR"/>
+                                  <xsd:enumeration value="B_MAJOR"/>
+                                  <xsd:enumeration value="B_MINOR"/>
+                                  <xsd:enumeration value="C_MAJOR"/>
+                                  <xsd:enumeration value="C_MINOR"/>
+                                  <xsd:enumeration value="C_SHARP_MINOR"/>
+                                  <xsd:enumeration value="D_MAJOR"/>
+                                  <xsd:enumeration value="D_MINOR"/>
+                                  <xsd:enumeration value="D_SHARP_MINOR"/>
+                                  <xsd:enumeration value="D_FLAT_MAJOR"/>
+                                  <xsd:enumeration value="E_FLAT_MAJOR"/>
+                                  <xsd:enumeration value="E_FLAT_MINOR"/>
+                                  <xsd:enumeration value="E_MAJOR"/>
+                                  <xsd:enumeration value="E_MINOR"/>
+                                  <xsd:enumeration value="F_MAJOR"/>
+                                  <xsd:enumeration value="F_MINOR"/>
+                                  <xsd:enumeration value="F_SHARP_MAJOR"/>
+                                  <xsd:enumeration value="F_SHARP_MINOR"/>
+                                  <xsd:enumeration value="G_MAJOR"/>
+                                  <xsd:enumeration value="G_MINOR"/>
+                                  <xsd:enumeration value="G_FLAT_MAJOR"/>
+                                  <xsd:enumeration value="G_SHARP_MINOR"/>
+                                </xsd:restriction>
+                              </xsd:simpleType>
+                            </xsd:element>
+                            <xsd:element name="always_send_display_title" type="xsd:boolean" maxOccurs="1"
+                                         minOccurs="0">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  When set to true; the work and movement information will not be sent as separated entities, default; false
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element name="on_disc" type="xsd:nonNegativeInteger" maxOccurs="1" minOccurs="1">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  Indicates on which disc this track is located on.
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element ref="parental_advisory" maxOccurs="1" minOccurs="1">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  Set to 'true' if the track contains sensitive content.
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element ref="preorder_type" maxOccurs="1" minOccurs="0">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  Designates the pre-order type. See the documentation of this type for more info.
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element name="preview_length"
+                                         type="xsd:nonNegativeInteger" maxOccurs="1" minOccurs="0">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  The duration of the preview given in seconds.
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element name="preview_start"
+                                         type="xsd:nonNegativeInteger" maxOccurs="1" minOccurs="0">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  The number of seconds into the track at which to start the preview.
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element ref="primary_artist" maxOccurs="1" minOccurs="1">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  Details of the primary artist for this track.
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element name="additional_artists" minOccurs="0" maxOccurs="1">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  An element containing any additional artists (primary or featuring).
+                                </xsd:documentation>
+                              </xsd:annotation>
+                              <xsd:complexType>
+                                <xsd:sequence>
+                                  <xsd:element ref="artist" maxOccurs="unbounded"/>
+                                </xsd:sequence>
+                              </xsd:complexType>
+                            </xsd:element>
+                            <xsd:element name="display_artist" type="xsd:string" minOccurs="0">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  The display artist, only to be used for non-standard display artists like 'A vs. B'
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element name="publishers" maxOccurs="1" minOccurs="0">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  List of publishers of this track.
+                                </xsd:documentation>
+                              </xsd:annotation>
+                              <xsd:complexType>
+                                <xsd:sequence minOccurs="0">
+                                  <xsd:element ref="publisher" maxOccurs="unbounded"/>
+                                </xsd:sequence>
+                              </xsd:complexType>
+                            </xsd:element>
+                            <xsd:element name="recording_year" type="year" minOccurs="0" maxOccurs="1">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  The recording year for the track.
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element ref="recording_location" maxOccurs="1" minOccurs="0">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  The recording location for the track.
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element name="redeliveries_of_associated" type="redeliveries_type" maxOccurs="1"
+                                         minOccurs="0">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  An element containing details about whether other products associated with this track should be redelivered and to which organizations. Only valid for an update.
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element name="rights_contract_begin_date" type="xsd:date" maxOccurs="1" minOccurs="0">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  The date at which the rights to the track began.
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element name="rights_holder_name" type="xsd:string" maxOccurs="1" minOccurs="0">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  The name of the party that exclusively control the rights to the track.
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element name="rights_ownership_name" type="xsd:string" maxOccurs="1" minOccurs="0">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  The name of the party that own the rights to the track.
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element name="country_of_commissioning" type="xsd:string" maxOccurs="1" minOccurs="0">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  The country in which the Original Copyright Owner (the party that made the recording of the track) is principally established.
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element name="country_of_recording" type="xsd:string" maxOccurs="1" minOccurs="0">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  The name of the country the track was recorded in.
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element name="p_line_text" type="xsd:string" maxOccurs="1" minOccurs="0">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  The text indicating the owner of the publishing rights.
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element name="p_line_year" type="year" maxOccurs="1" minOccurs="0">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  The year of the publishing rights of this track.
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element name="catalog_tier" maxOccurs="1" minOccurs="0">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  The catalog tier of the track
+                                </xsd:documentation>
+                              </xsd:annotation>
+                              <xsd:simpleType>
+                                <xsd:restriction base="xsd:string">
+                                  <xsd:enumeration value="FREE"></xsd:enumeration>
+                                  <xsd:enumeration value="BACK"></xsd:enumeration>
+                                  <xsd:enumeration value="MID"></xsd:enumeration>
+                                  <xsd:enumeration value="FRONT"></xsd:enumeration>
+                                </xsd:restriction>
+                              </xsd:simpleType>
+
+                            </xsd:element>
+                            <xsd:element name="extra1" type="xsd:string" minOccurs="0">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  An extra field
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element name="extra2" type="xsd:string" minOccurs="0">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  An extra field
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element name="extra3" type="xsd:string" minOccurs="0">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  An extra field
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element name="extra4" type="xsd:string" minOccurs="0">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  An extra field
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element name="extra5" type="xsd:string" minOccurs="0">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  An extra field
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element name="extra6" type="xsd:string" minOccurs="0">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  An extra field
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element name="extra7" type="xsd:string" minOccurs="0">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  An extra field
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element name="extra8" type="xsd:string" minOccurs="0">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  An extra field
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element name="extra9" type="xsd:date" minOccurs="0">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  An extra field
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element name="extra10" type="xsd:date" minOccurs="0">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  An extra field
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element ref="resources" maxOccurs="1" minOccurs="0">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  A complex type describing physical resources made during a FUGA delivery.
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element name="sequence_number"
+                                         type="xsd:nonNegativeInteger" maxOccurs="1" minOccurs="1">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  The sequence number of the track within the album.
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element name="track_notes" type="xsd:string" maxOccurs="1" minOccurs="0">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  Multi-line description of the track.
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element name="track_version" type="xsd:string" maxOccurs="1" minOccurs="0">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  The version of the track when released in more than one version. For example, Dance Mix or Radio Edit.
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element name="usage_rights" maxOccurs="1" minOccurs="0">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  The list of the usage rights for this track.
+                                </xsd:documentation>
+                              </xsd:annotation>
+                              <xsd:complexType>
+                                <xsd:sequence>
+                                  <xsd:element name="usage_right" type="usage_right_type" maxOccurs="unbounded"/>
+                                </xsd:sequence>
+                              </xsd:complexType>
+                            </xsd:element>
+                            <xsd:element name="work" maxOccurs="1" minOccurs="0">
+                              <xsd:complexType>
+                                <xsd:annotation>
+                                  <xsd:documentation>Element describing the work.</xsd:documentation>
+                                </xsd:annotation>
+                                <xsd:all>
+                                  <xsd:element name="name" type="xsd:string" maxOccurs="1" minOccurs="1">
+                                    <xsd:annotation>
+                                      <xsd:documentation>
+                                        The title of the work the track belongs to.
+                                      </xsd:documentation>
+                                    </xsd:annotation>
+                                  </xsd:element>
+                                </xsd:all>
+                              </xsd:complexType>
+                            </xsd:element>
+                            <xsd:element name="rights_claim" type="rights_claim" maxOccurs="1" minOccurs="0">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  the rightsclaim for this classical track
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element name="mfit_email_address" type="xsd:string" maxOccurs="1" minOccurs="0">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  DEPRECATED: The email address linked to Apple Digital Master (Mastered for iIunes) purposes.
+                                  Deprecated in favor of the &lt;audio_adm&gt; method.
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                          </xsd:all>
+                        </xsd:complexType>
+                      </xsd:element>
+                      <xsd:element name="video" maxOccurs="unbounded">
+                        <xsd:complexType>
+                          <xsd:annotation>
+                            <xsd:documentation>Element describing a video of an album.</xsd:documentation>
+                          </xsd:annotation>
+                          <xsd:all>
+                            <xsd:element name="update_existing_asset" type="xsd:boolean" maxOccurs="1" minOccurs="0">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  Set to true if this video already exists in your fuga catalog and you want to update the metadata for this video.
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element name="name" type="xsd:string" maxOccurs="1" minOccurs="1">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  The name of the video.
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element name="isrc_code" type="isrc_code_type" maxOccurs="1" minOccurs="1">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  The unique ISRC code assigned to the video.
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element name="audio_locale" type="iso6391:audio_locale" maxOccurs="1" minOccurs="0">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  The language of the audio of the video
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element name="main_genre" type="genre_type" maxOccurs="1" minOccurs="1">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  Main genre of the video.
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element ref="primary_artist" maxOccurs="1" minOccurs="1">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  Details of the primary artist for this video.
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element name="additional_artists" minOccurs="0" maxOccurs="1">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  An element containing any additional artists (primary or featuring) of this video.
+                                </xsd:documentation>
+                              </xsd:annotation>
+                              <xsd:complexType>
+                                <xsd:sequence>
+                                  <xsd:element ref="artist" maxOccurs="unbounded"/>
+                                </xsd:sequence>
+                              </xsd:complexType>
+                            </xsd:element>
+                            <xsd:element name="display_artist" type="xsd:string" minOccurs="0">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  The display artist, only to be used for non-standard display artists like 'A vs. B'
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element name="contributors" minOccurs="0">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  List of contributing artists of this video.
+                                </xsd:documentation>
+                              </xsd:annotation>
+                              <xsd:complexType>
+                                <xsd:sequence>
+                                  <xsd:element ref="contributor" minOccurs="1" maxOccurs="unbounded"/>
+                                </xsd:sequence>
+                              </xsd:complexType>
+                            </xsd:element>
+                            <xsd:element name="translations" type="video_translations" minOccurs="0"/>
+                            <xsd:element name="sequence_number" type="xsd:nonNegativeInteger" maxOccurs="1"
+                                         minOccurs="1">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  The sequence number of the video within the album.
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element name="video_version" type="xsd:string" maxOccurs="1" minOccurs="0">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  The version of the video when released in more than one version.
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element name="catalog_tier" maxOccurs="1" minOccurs="0">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  The catalog tier of the video.
+                                </xsd:documentation>
+                              </xsd:annotation>
+                              <xsd:simpleType>
+                                <xsd:restriction base="xsd:string">
+                                  <xsd:enumeration value="FREE"></xsd:enumeration>
+                                  <xsd:enumeration value="BACK"></xsd:enumeration>
+                                  <xsd:enumeration value="MID"></xsd:enumeration>
+                                  <xsd:enumeration value="FRONT"></xsd:enumeration>
+                                </xsd:restriction>
+                              </xsd:simpleType>
+                            </xsd:element>
+                            <xsd:element name="on_disc" type="xsd:nonNegativeInteger" maxOccurs="1" minOccurs="1">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  Indicates on which disc this video is located on.
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element name="available_separately" type="xsd:boolean" maxOccurs="1" minOccurs="1">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  Set to 'true' if the video may be sold separately.
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element ref="parental_advisory" maxOccurs="1" minOccurs="0">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  Set to 'true' if the video has sensitive content.
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element name="p_line_text" type="xsd:string" maxOccurs="1" minOccurs="0">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  The text indicating the owner of the publishing rights.
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element name="p_line_year" type="year" maxOccurs="1" minOccurs="0">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  The year of the publishing rights of this video.
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element name="publishers" maxOccurs="1" minOccurs="0">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  List of publishers of this video.
+                                </xsd:documentation>
+                              </xsd:annotation>
+                              <xsd:complexType>
+                                <xsd:sequence>
+                                  <xsd:element ref="publisher" maxOccurs="unbounded"/>
+                                </xsd:sequence>
+                              </xsd:complexType>
+                            </xsd:element>
+                            <xsd:element ref="preorder_type" maxOccurs="1" minOccurs="0">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  Designates the pre-order type. See the documentation of this type for more info.
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element name="allow_preorder_preview" type="xsd:boolean" maxOccurs="1" minOccurs="0">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  Allow previews during the pre-order period.
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element name="recording_year" type="year" minOccurs="0" maxOccurs="1">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  The recording year for the video.
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element ref="recording_location" maxOccurs="1" minOccurs="0">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  The recording location for the video.
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element name="rights_contract_begin_date" type="xsd:date" maxOccurs="1" minOccurs="0">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  The date at which the rights to the video began.
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element name="rights_holder_name" type="xsd:string" maxOccurs="1" minOccurs="0">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  The name of the party that exclusively control the rights to the video.
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element name="rights_ownership_name" type="xsd:string" maxOccurs="1" minOccurs="0">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  The name of the party that own the rights to the video.
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element name="country_of_commissioning" type="xsd:string" maxOccurs="1" minOccurs="0">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  The country in which the Original Copyright Owner (the party that made the recording of the video) is principally established.
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element name="country_of_recording" type="xsd:string" maxOccurs="1" minOccurs="0">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  The name of the country the video was recorded in.
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element name="preview_length" type="xsd:nonNegativeInteger" maxOccurs="1"
+                                         minOccurs="0">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  The duration of the preview given in seconds.
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element name="preview_start" type="xsd:nonNegativeInteger" maxOccurs="1" minOccurs="0">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  The number of seconds into the video at which to start the preview.
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element name="resources" maxOccurs="1" minOccurs="0">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  A complex type describing physical resources to be associated with this video.
+                                </xsd:documentation>
+                              </xsd:annotation>
+                              <xsd:complexType>
+                                <xsd:all>
+                                  <xsd:element name="video" maxOccurs="1" minOccurs="0">
+                                    <xsd:complexType>
+                                      <xsd:annotation>
+                                        <xsd:documentation>Details of a video file.</xsd:documentation>
+                                      </xsd:annotation>
+                                      <xsd:all>
+                                        <xsd:element name="file" type="file_type" maxOccurs="1" minOccurs="1"/>
+                                      </xsd:all>
+                                    </xsd:complexType>
+                                  </xsd:element>
+                                  <xsd:element name="video_preview_image" maxOccurs="1" minOccurs="0">
+                                    <xsd:complexType>
+                                      <xsd:annotation>
+                                        <xsd:documentation>Details of the video file preview image.</xsd:documentation>
+                                      </xsd:annotation>
+                                      <xsd:all>
+                                        <xsd:element name="file" type="file_type" maxOccurs="1" minOccurs="1"/>
+                                      </xsd:all>
+                                    </xsd:complexType>
+                                  </xsd:element>
+                                </xsd:all>
+                              </xsd:complexType>
+                            </xsd:element>
+                            <xsd:element name="submit_itunes_video_encoding" type="xsd:boolean" maxOccurs="1"
+                                         minOccurs="0">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  Set to 'true' if the video should be submitted to iTunes for encoding.
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element name="rights_claim" type="rights_claim" maxOccurs="1" minOccurs="0">
+                              <xsd:annotation>
+                                <xsd:documentation>
+                                  the rightsclaim for this video
+                                </xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                          </xsd:all>
+                        </xsd:complexType>
+                      </xsd:element>
+                    </xsd:choice>
+                  </xsd:sequence>
+                </xsd:complexType>
+              </xsd:element>
+              <xsd:element name="upc_code" maxOccurs="1" minOccurs="1">
+                <xsd:annotation>
+                  <xsd:documentation>
+                    The UPC or EAN code assigned to the album.
+                  </xsd:documentation>
+                </xsd:annotation>
+                <xsd:simpleType>
+                  <xsd:restriction base="xsd:string">
+                    <xsd:minLength value="12"/>
+                    <xsd:maxLength value="13"/>
+                  </xsd:restriction>
+                </xsd:simpleType>
+              </xsd:element>
+              <xsd:element ref="schedule" maxOccurs="1" minOccurs="0">
+                <xsd:annotation>
+                  <xsd:documentation>
+                    Publishing and Delivery scheduling data
+                  </xsd:documentation>
+                </xsd:annotation>
+              </xsd:element>
+              <xsd:element name="usage_rights" maxOccurs="1" minOccurs="0">
+                <xsd:annotation>
+                  <xsd:documentation>
+                    The list of the usage rights for this product.
+                  </xsd:documentation>
+                </xsd:annotation>
+                <xsd:complexType>
+                  <xsd:sequence>
+                    <xsd:element name="usage_right" type="usage_right_type" maxOccurs="unbounded"/>
+                  </xsd:sequence>
+                </xsd:complexType>
+              </xsd:element>
+              <xsd:element name="mastered_for_itunes" type="xsd:boolean" minOccurs="0" maxOccurs="1">
+                <xsd:annotation>
+                  <xsd:documentation>Whether the product is mastered for itunes or not.
+                  </xsd:documentation>
+                </xsd:annotation>
+              </xsd:element>
+            </xsd:all>
+          </xsd:complexType>
+        </xsd:element>
+      </xsd:all>
+      <xsd:attribute name="noNamespaceSchemaLocation" type="xsd:string"/>
+    </xsd:complexType>
+  </xsd:element>
+
+  <!-- Type definitions follow -->
+  <xsd:element name="schedule">
+    <xsd:complexType>
+      <xsd:annotation>
+        <xsd:documentation>Data to specify automatic delivery.</xsd:documentation>
+      </xsd:annotation>
+      <xsd:all>
+        <xsd:element name="consumer_release_date" type="xsd:date" minOccurs="1" maxOccurs="1">
+          <xsd:annotation>
+            <xsd:documentation>The product's release date.</xsd:documentation>
+          </xsd:annotation>
+        </xsd:element>
+        <xsd:element name="preorder_date" type="xsd:date" maxOccurs="1" minOccurs="0">
+          <xsd:annotation>
+            <xsd:documentation>The preorder date that should be set for this product</xsd:documentation>
+          </xsd:annotation>
+        </xsd:element>
+        <xsd:element name="deliver_by_default" type="xsd:boolean" minOccurs="0" maxOccurs="1">
+          <xsd:annotation>
+            <xsd:documentation>Set this to false to set this product as exclusive for the DSPs mentioned in the schedule element.
+            </xsd:documentation>
+          </xsd:annotation>
+        </xsd:element>
+        <xsd:element name="activate" type="xsd:boolean" minOccurs="0" maxOccurs="1">
+          <xsd:annotation>
+            <xsd:documentation>When set to true, this will immediately activate the schedule for delivery after successful ingestion.
+            </xsd:documentation>
+          </xsd:annotation>
+        </xsd:element>
+        <xsd:element name="deliveries" maxOccurs="1" minOccurs="0">
+          <xsd:annotation>
+            <xsd:documentation>
+              The list of DSPs to deliver to.
+            </xsd:documentation>
+          </xsd:annotation>
+          <xsd:complexType>
+            <xsd:sequence>
+              <xsd:element name="delivery" maxOccurs="unbounded">
+                <xsd:complexType>
+                  <xsd:annotation>
+                    <xsd:documentation>Meta-data for delivery to a specific DSP.</xsd:documentation>
+                  </xsd:annotation>
+                  <xsd:all>
+                    <xsd:element name="consumer_release_date" type="xsd:date" maxOccurs="1" minOccurs="0"/>
+                    <xsd:element name="lead_time" minOccurs="0">
+                      <xsd:simpleType>
+                        <xsd:restriction base="xsd:string">
+                          <xsd:enumeration value="NEVER_DELIVER"></xsd:enumeration>
+                          <xsd:enumeration value="IMMEDIATELY"></xsd:enumeration>
+                          <xsd:enumeration value="ZERO_DAYS"></xsd:enumeration>
+                          <xsd:enumeration value="ONE_DAY"></xsd:enumeration>
+                          <xsd:enumeration value="TWO_DAYS"></xsd:enumeration>
+                          <xsd:enumeration value="ONE_WEEK"></xsd:enumeration>
+                          <xsd:enumeration value="TWO_WEEKS"></xsd:enumeration>
+                          <xsd:enumeration value="THREE_WEEKS"></xsd:enumeration>
+                          <xsd:enumeration value="FOUR_WEEKS"></xsd:enumeration>
+                        </xsd:restriction>
+                      </xsd:simpleType>
+                    </xsd:element>
+                    <xsd:element name="organization" type="organization_type" minOccurs="1" maxOccurs="1"/>
+                  </xsd:all>
+                </xsd:complexType>
+              </xsd:element>
+            </xsd:sequence>
+          </xsd:complexType>
+        </xsd:element>
+        <xsd:element name="exclusions" maxOccurs="1" minOccurs="0">
+          <xsd:annotation>
+            <xsd:documentation>
+              The list of DSPs to exclude from delivery.
+            </xsd:documentation>
+          </xsd:annotation>
+          <xsd:complexType>
+            <xsd:sequence>
+              <xsd:element name="exclusion" maxOccurs="unbounded">
+                <xsd:complexType>
+                  <xsd:annotation>
+                    <xsd:documentation>Meta-data to exclude a specific DSP from delivery.</xsd:documentation>
+                  </xsd:annotation>
+                  <xsd:all>
+                    <xsd:element name="organization" type="organization_type" minOccurs="1" maxOccurs="1"/>
+                  </xsd:all>
+                </xsd:complexType>
+              </xsd:element>
+            </xsd:sequence>
+          </xsd:complexType>
+        </xsd:element>
+        <xsd:element name="territory_release_dates" maxOccurs="1" minOccurs="0">
+          <xsd:annotation>
+            <xsd:documentation>
+              The list of territory based release dates for this product.
+            </xsd:documentation>
+          </xsd:annotation>
+          <xsd:complexType>
+            <xsd:sequence>
+              <xsd:element name="territory_release_date" type="territory_release_date_type" maxOccurs="unbounded"/>
+            </xsd:sequence>
+          </xsd:complexType>
+        </xsd:element>
+      </xsd:all>
+    </xsd:complexType>
+  </xsd:element>
+
+  <xsd:element name="primary_artist">
+    <xsd:complexType>
+      <xsd:annotation>
+        <xsd:documentation>Details of an artist.</xsd:documentation>
+      </xsd:annotation>
+      <xsd:all>
+        <xsd:element name="biography" type="xsd:string" minOccurs="0">
+          <xsd:annotation>
+            <xsd:documentation>Multi-line text describing the artist.</xsd:documentation>
+          </xsd:annotation>
+        </xsd:element>
+        <xsd:element name="name">
+          <xsd:annotation>
+            <xsd:documentation>The artist's name.</xsd:documentation>
+          </xsd:annotation>
+          <xsd:simpleType>
+            <xsd:restriction base="xsd:string">
+              <xsd:minLength value="1"/>
+            </xsd:restriction>
+          </xsd:simpleType>
+        </xsd:element>
+        <xsd:element name="proprietary_id" type="xsd:string" minOccurs="0">
+          <xsd:annotation>
+            <xsd:documentation>Unique artist identifier. It should be supplied when dealing with multiple artists having the same name.</xsd:documentation>
+          </xsd:annotation>
+        </xsd:element>
+        <xsd:element name="website" type="xsd:string" minOccurs="0">
+          <xsd:annotation>
+            <xsd:documentation>A consumer oriented website related to the artist.</xsd:documentation>
+          </xsd:annotation>
+        </xsd:element>
+        <xsd:element name="translations" type="artist_translations" minOccurs="0"/>
+        <xsd:element ref="artist_identifiers" maxOccurs="1" minOccurs="0" >
+          <xsd:annotation>
+            <xsd:documentation>
+              The artist identifiers for this artist
+            </xsd:documentation>
+          </xsd:annotation>
+        </xsd:element>
+      </xsd:all>
+    </xsd:complexType>
+  </xsd:element>
+  <xsd:element name="artist">
+    <xsd:complexType>
+      <xsd:annotation>
+        <xsd:documentation>Details of an artist.</xsd:documentation>
+      </xsd:annotation>
+      <xsd:all>
+        <xsd:element name="biography" type="xsd:string" minOccurs="0">
+          <xsd:annotation>
+            <xsd:documentation>Multi-line text describing the artist.</xsd:documentation>
+          </xsd:annotation>
+        </xsd:element>
+        <xsd:element name="name">
+          <xsd:annotation>
+            <xsd:documentation>The artist's name.</xsd:documentation>
+          </xsd:annotation>
+          <xsd:simpleType>
+            <xsd:restriction base="xsd:string">
+              <xsd:minLength value="1"/>
+            </xsd:restriction>
+          </xsd:simpleType>
+        </xsd:element>
+        <xsd:element name="proprietary_id" type="xsd:string" minOccurs="0">
+          <xsd:annotation>
+            <xsd:documentation>Unique artist identifier. It should be supplied when dealing with multiple artists having the same name.</xsd:documentation>
+          </xsd:annotation>
+        </xsd:element>
+        <xsd:element name="website" type="xsd:string" minOccurs="0">
+          <xsd:annotation>
+            <xsd:documentation>A consumer oriented website related to the artist.</xsd:documentation>
+          </xsd:annotation>
+        </xsd:element>
+        <xsd:element ref="artist_identifiers" minOccurs="0" maxOccurs="1">
+          <xsd:annotation>
+            <xsd:documentation>
+              The artist identifiers for this artist
+            </xsd:documentation>
+          </xsd:annotation>
+        </xsd:element>
+        <xsd:element name="translations" type="artist_translations" minOccurs="0"/>
+        <xsd:element name="primary_artist" type="xsd:boolean" minOccurs="1" maxOccurs="1">
+          <xsd:annotation>
+            <xsd:documentation>If set to 'true' this is a primary artist, featuring otherwise.</xsd:documentation>
+          </xsd:annotation>
+        </xsd:element>
+      </xsd:all>
+    </xsd:complexType>
+  </xsd:element>
+  <xsd:element name="artist_identifiers">
+    <xsd:annotation>
+      <xsd:documentation>
+        The artist identifiers for this artist
+      </xsd:documentation>
+    </xsd:annotation>
+    <xsd:complexType>
+      <xsd:sequence>
+        <xsd:element name="artist_identifier" maxOccurs="unbounded" minOccurs="1">
+          <xsd:annotation>
+            <xsd:documentation>
+              Custom Identifiers for DSP specific IDs
+            </xsd:documentation>
+          </xsd:annotation>
+          <xsd:complexType>
+            <xsd:sequence>
+              <xsd:element name="identifier" maxOccurs="1" minOccurs="1">
+                <xsd:annotation>
+                  <xsd:documentation>
+                    The identifier for this artist
+                  </xsd:documentation>
+                </xsd:annotation>
+              </xsd:element>
+              <xsd:element name="issuing_organization" maxOccurs="1" minOccurs="1">
+                <xsd:annotation>
+                  <xsd:documentation>
+                    The Name of the DSP this custom identifier has been obtained from
+                  </xsd:documentation>
+                </xsd:annotation>
+              </xsd:element>
+            </xsd:sequence>
+          </xsd:complexType>
+        </xsd:element>
+      </xsd:sequence>
+    </xsd:complexType>
+  </xsd:element>
+  <xsd:simpleType name="year">
+    <xsd:annotation>
+      <xsd:documentation>The definition of a year.</xsd:documentation>
+    </xsd:annotation>
+    <xsd:restriction base="xsd:integer">
+      <xsd:minInclusive value="1900"/>
+      <xsd:maxInclusive value="2099"/>
+    </xsd:restriction>
+  </xsd:simpleType>
+  <xsd:element name="recording_location">
+    <xsd:annotation>
+      <xsd:documentation>The definition of a recording location.</xsd:documentation>
+    </xsd:annotation>
+    <xsd:simpleType>
+      <xsd:restriction base="xsd:string">
+        <xsd:minLength value="1"/>
+      </xsd:restriction>
+    </xsd:simpleType>
+  </xsd:element>
+  <xsd:element name="resources">
+    <xsd:annotation>
+      <xsd:documentation>
+        A complex type describing physical resources made during a FUGA delivery.
+      </xsd:documentation>
+    </xsd:annotation>
+    <xsd:complexType>
+      <xsd:sequence maxOccurs="unbounded" minOccurs="0">
+        <xsd:element name="audio" maxOccurs="unbounded" minOccurs="0">
+          <xsd:complexType>
+            <xsd:annotation>
+              <xsd:documentation>Details of an audio file.</xsd:documentation>
+            </xsd:annotation>
+            <xsd:sequence>
+              <xsd:element name="file" type="file_type" maxOccurs="1" minOccurs="1"/>
+            </xsd:sequence>
+          </xsd:complexType>
+        </xsd:element>
+        <xsd:element name="audio_dolby_atmos" minOccurs="0">
+          <xsd:complexType>
+            <xsd:annotation>
+              <xsd:documentation>Details of a Dolby Atmos audio file.</xsd:documentation>
+            </xsd:annotation>
+            <xsd:sequence>
+              <xsd:element name="file" type="file_type" maxOccurs="1" minOccurs="1"/>
+              <xsd:element name="isrc_code" type="isrc_code_type">
+                <xsd:annotation>
+                  <xsd:documentation>
+                    The unique ISRC code assigned to the Dolby Atmos recording.
+                  </xsd:documentation>
+                </xsd:annotation>
+              </xsd:element>
+            </xsd:sequence>
+          </xsd:complexType>
+        </xsd:element>
+        <xsd:element name="audio_adm" minOccurs="0">
+          <xsd:complexType>
+            <xsd:annotation>
+              <xsd:documentation>Details of a Apple Digital Masters audio file.</xsd:documentation>
+            </xsd:annotation>
+            <xsd:sequence>
+              <xsd:element name="file" type="file_type" maxOccurs="1" minOccurs="1"/>
+              <xsd:element name="adm_email_address" type="xsd:string" maxOccurs="1" minOccurs="0">
+                <xsd:annotation>
+                  <xsd:documentation>
+                    Apple Digital Master recording's Mastering Engineer email address
+                  </xsd:documentation>
+                </xsd:annotation>
+              </xsd:element>
+            </xsd:sequence>
+          </xsd:complexType>
+        </xsd:element>
+      </xsd:sequence>
+    </xsd:complexType>
+  </xsd:element>
+  <xsd:complexType name="file_type">
+    <xsd:annotation>
+      <xsd:documentation>
+        Details of a physical file.
+      </xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence maxOccurs="1" minOccurs="1">
+      <xsd:element name="name" type="xsd:string" maxOccurs="1" minOccurs="1">
+        <xsd:annotation>
+          <xsd:documentation>
+            This is the file name.
+          </xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="crc32_checksum" type="xsd:string" maxOccurs="1" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>
+            A CRC32 checksum so the receiver of the file can verify that the file is unchanged after network transfer.
+          </xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="size" type="xsd:unsignedLong" maxOccurs="1" minOccurs="1">
+        <xsd:annotation>
+          <xsd:documentation>
+            The size in bytes of the file.
+          </xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="organization_type">
+    <xsd:choice>
+      <xsd:element name="id" type="xsd:integer">
+        <xsd:annotation>
+          <xsd:documentation>
+            This is the ID of the organization in fuga, not to confuse with the contract ID.
+          </xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="name" type="xsd:string"/>
+    </xsd:choice>
+  </xsd:complexType>
+  <xsd:complexType name="redeliveries_type">
+    <xsd:annotation>
+      <xsd:documentation>
+        An element containing details about whether the item should be redelivered and to which organizations. Only valid for an update.
+      </xsd:documentation>
+    </xsd:annotation>
+    <xsd:all>
+      <xsd:element name="redeliver" type="xsd:boolean" maxOccurs="1" minOccurs="1">
+        <xsd:annotation>
+          <xsd:documentation>
+            Set to true if this product should be redelivered after an update.
+          </xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="only_to_organizations" maxOccurs="1" minOccurs="0">
+        <xsd:complexType>
+          <xsd:annotation>
+            <xsd:documentation>
+              Only redeliver to organizations in this list. Will redeliver to all if this element is missing.
+            </xsd:documentation>
+          </xsd:annotation>
+          <xsd:sequence>
+            <xsd:element name="organization" type="organization_type" maxOccurs="unbounded" minOccurs="1"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+    </xsd:all>
+  </xsd:complexType>
+  <xsd:complexType name="pricing_type">
+    <xsd:annotation>
+      <xsd:documentation>Element describing one pricing schema.</xsd:documentation>
+    </xsd:annotation>
+    <xsd:all>
+      <xsd:element name="organization" type="organization_type" maxOccurs="1" minOccurs="1">
+        <xsd:annotation>
+          <xsd:documentation>The DSP organization this pricing is for.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="territory" type="iso3166a2:territory_code" maxOccurs="1" minOccurs="1">
+        <xsd:annotation>
+          <xsd:documentation>The territory where to apply this pricing. -- Note; the territory AN is obsolete.
+          </xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="tier" type="xsd:string" maxOccurs="1" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>The tier of this pricing.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="price" type="xsd:double" maxOccurs="1" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>The wholesale price.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:all>
+  </xsd:complexType>
+  <xsd:complexType name="pricing_interval_type">
+    <xsd:annotation>
+      <xsd:documentation>Element describing one pricing interval.</xsd:documentation>
+    </xsd:annotation>
+    <xsd:all>
+      <xsd:element name="organization" type="organization_type" maxOccurs="1" minOccurs="1">
+        <xsd:annotation>
+          <xsd:documentation>The DSP organization this pricing interval is for.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="territory" type="iso3166a2:territory_code" maxOccurs="1" minOccurs="1">
+        <xsd:annotation>
+          <xsd:documentation>The territory where to apply this pricing interval. -- Note; the territory AN is obsolete.
+          </xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="tier" type="xsd:string" maxOccurs="1" minOccurs="1">
+        <xsd:annotation>
+          <xsd:documentation>The tier of this pricing interval.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="start_date" type="xsd:date" maxOccurs="1" minOccurs="1">
+        <xsd:annotation>
+          <xsd:documentation>The start date of this pricing interval.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="end_date" type="xsd:date" maxOccurs="1" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>The end date of this pricing interval.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:all>
+  </xsd:complexType>
+  <xsd:complexType name="usage_right_type">
+    <xsd:annotation>
+      <xsd:documentation>Element describing one usage right configuration.</xsd:documentation>
+    </xsd:annotation>
+    <xsd:all>
+      <xsd:element name="organization" type="organization_type" maxOccurs="1" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>
+            The DSP organization this usage right configuration is for. If left out, the configuration becomes the default one.
+          </xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="rights" maxOccurs="1" minOccurs="1">
+        <xsd:annotation>
+          <xsd:documentation>
+            The list of the rights allowed in this configuration.
+          </xsd:documentation>
+        </xsd:annotation>
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="right" maxOccurs="unbounded" minOccurs="1">
+              <xsd:annotation>
+                <xsd:documentation>The right that should be enabled.</xsd:documentation>
+              </xsd:annotation>
+              <xsd:simpleType>
+                <xsd:restriction base="xsd:string">
+                  <xsd:enumeration value="Subscription streaming"></xsd:enumeration>
+                  <xsd:enumeration value="Subscription non interactive streaming"></xsd:enumeration>
+                  <xsd:enumeration value="Prime on demand streaming"></xsd:enumeration>
+                  <xsd:enumeration value="Ad supported streaming"></xsd:enumeration>
+                  <xsd:enumeration value="Ad supported non interactive streaming"></xsd:enumeration>
+                  <xsd:enumeration value="Subscription download"></xsd:enumeration>
+                  <xsd:enumeration value="Permanent download"></xsd:enumeration>
+                  <xsd:enumeration value="User generated audio"></xsd:enumeration>
+                  <xsd:enumeration value="User generated video"></xsd:enumeration>
+                  <xsd:enumeration value="User generated ringtone"></xsd:enumeration>
+                  <xsd:enumeration value="Burn CD"></xsd:enumeration>
+                </xsd:restriction>
+              </xsd:simpleType>
+            </xsd:element>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+    </xsd:all>
+  </xsd:complexType>
+  <xsd:complexType name="territory_release_date_type">
+    <xsd:annotation>
+      <xsd:documentation>Element describing one territory based release date.</xsd:documentation>
+    </xsd:annotation>
+    <xsd:all>
+      <xsd:element name="territory_group" type="xsd:string" maxOccurs="1" minOccurs="1">
+        <xsd:annotation>
+          <xsd:documentation>The territory group name for which to set this release date. It must already exist as a template.
+          </xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="release_date" type="xsd:date" maxOccurs="1" minOccurs="1">
+        <xsd:annotation>
+          <xsd:documentation>The release date that should be set for this territory group.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="preorder_date" type="xsd:date" maxOccurs="1" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>The preorder date that should be set for this territory group.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:all>
+  </xsd:complexType>
+  <xsd:complexType name="attachment_type">
+    <xsd:annotation>
+      <xsd:documentation>Element describing one attachment of the product.</xsd:documentation>
+    </xsd:annotation>
+    <xsd:all>
+      <xsd:element name="name" type="xsd:string" maxOccurs="1" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>Name of the attachment.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="description" type="xsd:string" maxOccurs="1" minOccurs="0">
+        <xsd:annotation>
+          <xsd:documentation>Description of the attachment.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element name="attachment_type" maxOccurs="1" minOccurs="1">
+        <xsd:annotation>
+          <xsd:documentation>
+            Type of the attachment. Either a booklet, or any other different attachment.
+          </xsd:documentation>
+        </xsd:annotation>
+        <xsd:simpleType>
+          <xsd:restriction base="xsd:string">
+            <xsd:enumeration value="REGULAR"/>
+            <xsd:enumeration value="BOOKLET"/>
+          </xsd:restriction>
+        </xsd:simpleType>
+      </xsd:element>
+      <xsd:element name="file" type="file_type" maxOccurs="1" minOccurs="1"/>
+    </xsd:all>
+  </xsd:complexType>
+  <xsd:element name="preorder_type">
+    <xsd:annotation>
+      <xsd:documentation>Designates the pre-order type of the asset. Be aware that not all stores honour this setting. Stores not honouring this will get all assets as normal, except pre-order only, which will not get delivered to stores that do not support it
+      </xsd:documentation>
+    </xsd:annotation>
+    <xsd:simpleType>
+      <xsd:restriction base="xsd:string">
+        <xsd:enumeration value="NONE">
+          <xsd:annotation>
+            <xsd:documentation>Designates no pre-order type. Assets will go live on the standard release date.
+            </xsd:documentation>
+          </xsd:annotation>
+        </xsd:enumeration>
+        <xsd:enumeration value="STANDARD">
+          <xsd:annotation>
+            <xsd:documentation>Designates standard pre-order type. Assets will be available for pre-order starting on the pre-order date. Fulfillment will occur on the standard release date. After the standard release date the asset is available for sale.
+            </xsd:documentation>
+          </xsd:annotation>
+        </xsd:enumeration>
+        <xsd:enumeration value="PREORDER_ONLY">
+          <xsd:annotation>
+            <xsd:documentation>Designates 'pre-order only' pre-order type. May only occur on the last assets. Assets will be available for pre-order starting on the pre-order date. Fulfillment will occur on the standard release date. After the standard release date the asset is NOT available for sale.
+            </xsd:documentation>
+          </xsd:annotation>
+        </xsd:enumeration>
+        <xsd:enumeration value="INSTANT_GRATIFICATION">
+          <xsd:annotation>
+            <xsd:documentation>Designates 'instant gratification' pre-order type. May occur on at most half of the assets. Assets will be available for pre-order starting on the pre-order date. Fulfillment will occur immediately. After the standard release date the asset is available for sale.
+            </xsd:documentation>
+          </xsd:annotation>
+        </xsd:enumeration>
+      </xsd:restriction>
+    </xsd:simpleType>
+  </xsd:element>
+  <xsd:element name="parental_advisory">
+    <xsd:annotation>
+      <xsd:documentation>Designates if the item has explicit content, clean meaning this is a cleaned version of content that was originally explicit
+      </xsd:documentation>
+    </xsd:annotation>
+    <xsd:simpleType>
+      <xsd:restriction base="xsd:string">
+        <xsd:enumeration value="true"/>
+        <xsd:enumeration value="false"/>
+        <xsd:enumeration value="clean"/>
+        <xsd:enumeration value="0"/>
+        <xsd:enumeration value="1"/>
+      </xsd:restriction>
+    </xsd:simpleType>
+  </xsd:element>
+  <xsd:element name="contributor">
+    <xsd:complexType>
+      <xsd:sequence>
+        <xsd:element name="name">
+          <xsd:annotation>
+            <xsd:documentation>The contributor's name.</xsd:documentation>
+          </xsd:annotation>
+          <xsd:simpleType>
+            <xsd:restriction base="xsd:string">
+              <xsd:minLength value="1"/>
+            </xsd:restriction>
+          </xsd:simpleType>
+        </xsd:element>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="role" type="role_type">
+            <xsd:annotation>
+              <xsd:documentation>The contributor's role.</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element name="instrument" type="instrument_type">
+            <xsd:annotation>
+              <xsd:documentation>The contributor's instrument.</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+        </xsd:choice>
+        <xsd:element ref="artist_identifiers" maxOccurs="1" minOccurs="0" >
+          <xsd:annotation>
+            <xsd:documentation>
+              The artist identifiers for this contributor
+            </xsd:documentation>
+          </xsd:annotation>
+        </xsd:element>
+        <xsd:element name="translations" type="contributor_translations" minOccurs="0" maxOccurs="1"/>
+      </xsd:sequence>
+    </xsd:complexType>
+  </xsd:element>
+
+  <xsd:element name="publisher">
+    <xsd:complexType>
+      <xsd:all>
+        <xsd:element name="publisher_name" type="xsd:string" minOccurs="1" maxOccurs="1">
+          <xsd:annotation>
+            <xsd:documentation>The publisher's legal name.</xsd:documentation>
+          </xsd:annotation>
+        </xsd:element>
+        <xsd:element name="writer_name" type="xsd:string" minOccurs="0" maxOccurs="1">
+          <xsd:annotation>
+            <xsd:documentation>The writer's legal name.</xsd:documentation>
+          </xsd:annotation>
+        </xsd:element>
+        <xsd:element name="translations" type="publisher_translations" minOccurs="0" maxOccurs="1"/>
+      </xsd:all>
+    </xsd:complexType>
+  </xsd:element>
+  <xsd:simpleType name="rights_claim">
+    <xsd:restriction base="xsd:string">
+      <xsd:enumeration value="BLOCK"></xsd:enumeration>
+      <xsd:enumeration value="MONETIZE"></xsd:enumeration>
+      <xsd:enumeration value="REPORT"></xsd:enumeration>
+      <xsd:enumeration value="NONE"></xsd:enumeration>
+    </xsd:restriction>
+  </xsd:simpleType>
+
+  <xsd:simpleType name="product_translatable_field">
+    <xsd:restriction base="xsd:string">
+      <xsd:enumeration value="name"></xsd:enumeration>
+      <xsd:enumeration value="version"></xsd:enumeration>
+      <xsd:enumeration value="display_artist"></xsd:enumeration>
+      <xsd:enumeration value="label"></xsd:enumeration>
+    </xsd:restriction>
+  </xsd:simpleType>
+
+  <xsd:complexType name="product_translation">
+    <xsd:simpleContent>
+      <xsd:extension base="xsd:string">
+        <xsd:attribute type="iso6391:localisation_language_code" name="lang" use="required"/>
+        <xsd:attribute type="product_translatable_field" name="field_name" use="required"/>
+      </xsd:extension>
+    </xsd:simpleContent>
+  </xsd:complexType>
+
+  <xsd:complexType name="product_translations">
+    <xsd:sequence>
+      <xsd:element name="translation" type="product_translation" maxOccurs="unbounded" minOccurs="0"/>
+    </xsd:sequence>
+  </xsd:complexType>
+
+  <xsd:simpleType name="track_translatable_field">
+    <xsd:restriction base="xsd:string">
+      <xsd:enumeration value="name"></xsd:enumeration>
+      <xsd:enumeration value="version"></xsd:enumeration>
+      <xsd:enumeration value="display_artist"></xsd:enumeration>
+    </xsd:restriction>
+  </xsd:simpleType>
+
+  <xsd:simpleType name="video_translatable_field">
+    <xsd:restriction base="xsd:string">
+      <xsd:enumeration value="name"></xsd:enumeration>
+      <xsd:enumeration value="version"></xsd:enumeration>
+      <xsd:enumeration value="display_artist"></xsd:enumeration>
+    </xsd:restriction>
+  </xsd:simpleType>
+
+  <xsd:complexType name="track_translation">
+    <xsd:simpleContent>
+      <xsd:extension base="xsd:string">
+        <xsd:attribute type="iso6391:localisation_language_code" name="lang" use="required"/>
+        <xsd:attribute type="track_translatable_field" name="field_name" use="required"/>
+      </xsd:extension>
+    </xsd:simpleContent>
+  </xsd:complexType>
+
+  <xsd:complexType name="video_translation">
+    <xsd:simpleContent>
+      <xsd:extension base="xsd:string">
+        <xsd:attribute type="iso6391:localisation_language_code" name="lang" use="required"/>
+        <xsd:attribute type="video_translatable_field" name="field_name" use="required"/>
+      </xsd:extension>
+    </xsd:simpleContent>
+  </xsd:complexType>
+
+  <xsd:complexType name="track_translations">
+    <xsd:sequence>
+      <xsd:element name="translation" type="track_translation" maxOccurs="unbounded" minOccurs="0"/>
+    </xsd:sequence>
+  </xsd:complexType>
+
+  <xsd:complexType name="video_translations">
+    <xsd:sequence>
+      <xsd:element name="translation" type="video_translation" maxOccurs="unbounded" minOccurs="0"/>
+    </xsd:sequence>
+  </xsd:complexType>
+
+  <xsd:simpleType name="publisher_translatable_field">
+    <xsd:restriction base="xsd:string">
+      <xsd:enumeration value="writer_name"></xsd:enumeration>
+      <xsd:enumeration value="publishing_house_name"></xsd:enumeration>
+    </xsd:restriction>
+  </xsd:simpleType>
+
+  <xsd:complexType name="publisher_translation">
+    <xsd:simpleContent>
+      <xsd:extension base="xsd:string">
+        <xsd:attribute type="iso6391:localisation_language_code" name="lang" use="required"/>
+        <xsd:attribute type="publisher_translatable_field" name="field_name" use="required"/>
+      </xsd:extension>
+    </xsd:simpleContent>
+  </xsd:complexType>
+
+  <xsd:complexType name="publisher_translations">
+    <xsd:sequence>
+      <xsd:element name="translation" type="publisher_translation" maxOccurs="unbounded" minOccurs="0"/>
+    </xsd:sequence>
+  </xsd:complexType>
+
+  <xsd:simpleType name="contributor_translatable_field">
+    <xsd:restriction base="xsd:string">
+      <xsd:enumeration value="name"></xsd:enumeration>
+    </xsd:restriction>
+  </xsd:simpleType>
+
+  <xsd:complexType name="contributor_translation">
+    <xsd:simpleContent>
+      <xsd:extension base="xsd:string">
+        <xsd:attribute type="iso6391:localisation_language_code" name="lang" use="required"/>
+        <xsd:attribute type="contributor_translatable_field" name="field_name" use="required"/>
+      </xsd:extension>
+    </xsd:simpleContent>
+  </xsd:complexType>
+
+  <xsd:complexType name="contributor_translations">
+    <xsd:sequence>
+      <xsd:element name="translation" type="contributor_translation" maxOccurs="unbounded" minOccurs="0"/>
+    </xsd:sequence>
+  </xsd:complexType>
+
+  <xsd:simpleType name="artist_translatable_field">
+    <xsd:restriction base="xsd:string">
+      <xsd:enumeration value="name"></xsd:enumeration>
+    </xsd:restriction>
+  </xsd:simpleType>
+
+  <xsd:complexType name="artist_translation">
+    <xsd:simpleContent>
+      <xsd:extension base="xsd:string">
+        <xsd:attribute type="iso6391:localisation_language_code" name="lang" use="required"/>
+        <xsd:attribute type="artist_translatable_field" name="field_name" use="required"/>
+      </xsd:extension>
+    </xsd:simpleContent>
+  </xsd:complexType>
+
+  <xsd:complexType name="artist_translations">
+    <xsd:sequence>
+      <xsd:element name="translation" type="artist_translation" maxOccurs="unbounded" minOccurs="0"/>
+    </xsd:sequence>
+  </xsd:complexType>
+
+  <xsd:simpleType name="isrc_code_type">
+    <xsd:annotation>
+      <xsd:documentation>
+        The unique ISRC code assigned to a recording.
+      </xsd:documentation>
+    </xsd:annotation>
+    <xsd:restriction base="xsd:string">
+      <xsd:pattern value="[A-Z]{2}[A-Z0-9]{3}[0-9]{7}"/>
+    </xsd:restriction>
+  </xsd:simpleType>
+
+  <xsd:simpleType name="genre_type">
+    <xsd:restriction base="xsd:string">
+      <xsd:enumeration value="Alternative"></xsd:enumeration>
+      <xsd:enumeration value="Audiobooks"></xsd:enumeration>
+      <xsd:enumeration value="Blues"></xsd:enumeration>
+      <xsd:enumeration value="Children's Music"></xsd:enumeration>
+      <xsd:enumeration value="Classical"></xsd:enumeration>
+      <xsd:enumeration value="Comedy"></xsd:enumeration>
+      <xsd:enumeration value="Country"></xsd:enumeration>
+      <xsd:enumeration value="Dance"></xsd:enumeration>
+      <xsd:enumeration value="Electronic"></xsd:enumeration>
+      <xsd:enumeration value="Folk"></xsd:enumeration>
+      <xsd:enumeration value="Hip Hop/Rap"></xsd:enumeration>
+      <xsd:enumeration value="Holiday"></xsd:enumeration>
+      <xsd:enumeration value="Inspirational"></xsd:enumeration>
+      <xsd:enumeration value="Jazz"></xsd:enumeration>
+      <xsd:enumeration value="Latin"></xsd:enumeration>
+      <xsd:enumeration value="New Age"></xsd:enumeration>
+      <xsd:enumeration value="Opera"></xsd:enumeration>
+      <xsd:enumeration value="Pop"></xsd:enumeration>
+      <xsd:enumeration value="Rock"></xsd:enumeration>
+      <xsd:enumeration value="R&amp;B/Soul"></xsd:enumeration>
+      <xsd:enumeration value="Reggae"></xsd:enumeration>
+      <xsd:enumeration value="Soundtrack"></xsd:enumeration>
+      <xsd:enumeration value="Spoken Word"></xsd:enumeration>
+      <xsd:enumeration value="Vocal"></xsd:enumeration>
+      <xsd:enumeration value="World"></xsd:enumeration>
+    </xsd:restriction>
+  </xsd:simpleType>
+
+  <xsd:simpleType name="role_type">
+    <xsd:restriction base="xsd:string">
+      <xsd:enumeration value="A&amp;R Manager"></xsd:enumeration>
+      <xsd:enumeration value="A&amp;R Administrator"></xsd:enumeration>
+      <xsd:enumeration value="Actor"></xsd:enumeration>
+      <xsd:enumeration value="Adapter"></xsd:enumeration>
+      <xsd:enumeration value="Agent"></xsd:enumeration>
+      <xsd:enumeration value="Arranger"></xsd:enumeration>
+      <xsd:enumeration value="Art Direction"></xsd:enumeration>
+      <xsd:enumeration value="Artist Management"></xsd:enumeration>
+      <xsd:enumeration value="Assistant Composer"></xsd:enumeration>
+      <xsd:enumeration value="Assistant Conductor"></xsd:enumeration>
+      <xsd:enumeration value="Assistant Director"></xsd:enumeration>
+      <xsd:enumeration value="Assistant Mastering Engineer"></xsd:enumeration>
+      <xsd:enumeration value="Assistant Mixing Engineer"></xsd:enumeration>
+      <xsd:enumeration value="Assistant Producer"></xsd:enumeration>
+      <xsd:enumeration value="Assistant Recording Engineer"></xsd:enumeration>
+      <xsd:enumeration value="Assistant Sound Engineer"></xsd:enumeration>
+      <xsd:enumeration value="Author"></xsd:enumeration>
+      <xsd:enumeration value="Band"></xsd:enumeration>
+      <xsd:enumeration value="Camera Operator"></xsd:enumeration>
+      <xsd:enumeration value="Choir"></xsd:enumeration>
+      <xsd:enumeration value="Choir Conductor"></xsd:enumeration>
+      <xsd:enumeration value="Choreographer"></xsd:enumeration>
+      <xsd:enumeration value="Chorus"></xsd:enumeration>
+      <xsd:enumeration value="Chorus Master"></xsd:enumeration>
+      <xsd:enumeration value="Cinemaphotographer"></xsd:enumeration>
+      <xsd:enumeration value="Co-Producer"></xsd:enumeration>
+      <xsd:enumeration value="Composer"></xsd:enumeration>
+      <xsd:enumeration value="Computer Graphic Creator"></xsd:enumeration>
+      <xsd:enumeration value="Conductor"></xsd:enumeration>
+      <xsd:enumeration value="Contributing Artist"></xsd:enumeration>
+      <xsd:enumeration value="Costume Designer"></xsd:enumeration>
+      <xsd:enumeration value="Creative Director"></xsd:enumeration>
+      <xsd:enumeration value="Dancer"></xsd:enumeration>
+      <xsd:enumeration value="Director"></xsd:enumeration>
+      <xsd:enumeration value="DJ"></xsd:enumeration>
+      <xsd:enumeration value="Editor"></xsd:enumeration>
+      <xsd:enumeration value="Engineer"></xsd:enumeration>
+      <xsd:enumeration value="Ensemble"></xsd:enumeration>
+      <xsd:enumeration value="Executive Producer"></xsd:enumeration>
+      <xsd:enumeration value="Featuring"></xsd:enumeration>
+      <xsd:enumeration value="Gaffer"></xsd:enumeration>
+      <xsd:enumeration value="Guest Vocals"></xsd:enumeration>
+      <xsd:enumeration value="Immersive Mixing Engineer"></xsd:enumeration>
+      <xsd:enumeration value="Key Grip"></xsd:enumeration>
+      <xsd:enumeration value="Librettist"></xsd:enumeration>
+      <xsd:enumeration value="Lighting Director"></xsd:enumeration>
+      <xsd:enumeration value="Liner Notes"></xsd:enumeration>
+      <xsd:enumeration value="Lyricist"></xsd:enumeration>
+      <xsd:enumeration value="Mastering Engineer"></xsd:enumeration>
+      <xsd:enumeration value="MC"></xsd:enumeration>
+      <xsd:enumeration value="Mixer"></xsd:enumeration>
+      <xsd:enumeration value="Mixing Engineer"></xsd:enumeration>
+      <xsd:enumeration value="Musical Director"></xsd:enumeration>
+      <xsd:enumeration value="Narrator"></xsd:enumeration>
+      <xsd:enumeration value="Orchestra"></xsd:enumeration>
+      <xsd:enumeration value="Orchestrator"></xsd:enumeration>
+      <xsd:enumeration value="Performer"></xsd:enumeration>
+      <xsd:enumeration value="Playwright"></xsd:enumeration>
+      <xsd:enumeration value="Post-Producer"></xsd:enumeration>
+      <xsd:enumeration value="Producer"></xsd:enumeration>
+      <xsd:enumeration value="Production Assistant"></xsd:enumeration>
+      <xsd:enumeration value="Programmer"></xsd:enumeration>
+      <xsd:enumeration value="Recording Engineer"></xsd:enumeration>
+      <xsd:enumeration value="Remixer"></xsd:enumeration>
+      <xsd:enumeration value="Set Designer"></xsd:enumeration>
+      <xsd:enumeration value="Soloist"></xsd:enumeration>
+      <xsd:enumeration value="Sound Editor"></xsd:enumeration>
+      <xsd:enumeration value="Sound Engineer"></xsd:enumeration>
+      <xsd:enumeration value="Spoken Word"></xsd:enumeration>
+      <xsd:enumeration value="Strings Conductor"></xsd:enumeration>
+      <xsd:enumeration value="Studio Personnel"></xsd:enumeration>
+      <xsd:enumeration value="Tonmeister"></xsd:enumeration>
+      <xsd:enumeration value="Translator"></xsd:enumeration>
+      <xsd:enumeration value="Video Director"></xsd:enumeration>
+      <xsd:enumeration value="Video Producer"></xsd:enumeration>
+      <xsd:enumeration value="Visual Effects Technician"></xsd:enumeration>
+      <xsd:enumeration value="Writer"></xsd:enumeration>
+    </xsd:restriction>
+  </xsd:simpleType>
+
+  <xsd:simpleType name="instrument_type">
+    <xsd:restriction base="xsd:string">
+      <xsd:enumeration value="ACCORDION"></xsd:enumeration>
+      <xsd:enumeration value="ACOUSTIC_BARITONE_GUITAR"></xsd:enumeration>
+      <xsd:enumeration value="ACOUSTIC_BASS_GUITAR"></xsd:enumeration>
+      <xsd:enumeration value="ACOUSTIC_FRETLESS_GUITAR"></xsd:enumeration>
+      <xsd:enumeration value="ACOUSTIC_GUITAR"></xsd:enumeration>
+      <xsd:enumeration value="ALTO_CLARINET"></xsd:enumeration>
+      <xsd:enumeration value="ALTO_FLUTE"></xsd:enumeration>
+      <xsd:enumeration value="ALTO_HORN"></xsd:enumeration>
+      <xsd:enumeration value="ALTO_RECORDER"></xsd:enumeration>
+      <xsd:enumeration value="ALTO_SAXOPHONE"></xsd:enumeration>
+      <xsd:enumeration value="ALTO_TROMBONE"></xsd:enumeration>
+      <xsd:enumeration value="ALTO_VIOLIN"></xsd:enumeration>
+      <xsd:enumeration value="APPALACHIAN_DULCIMER"></xsd:enumeration>
+      <xsd:enumeration value="ARCHLUTE"></xsd:enumeration>
+      <xsd:enumeration value="AUTOHARP"></xsd:enumeration>
+      <xsd:enumeration value="BACKGROUND_VOCALS"></xsd:enumeration>
+      <xsd:enumeration value="BAGLAMA"></xsd:enumeration>
+      <xsd:enumeration value="BAGPIPES"></xsd:enumeration>
+      <xsd:enumeration value="BALAFON"></xsd:enumeration>
+      <xsd:enumeration value="BALALAIKA"></xsd:enumeration>
+      <xsd:enumeration value="BANDONEON"></xsd:enumeration>
+      <xsd:enumeration value="BANDURRIA"></xsd:enumeration>
+      <xsd:enumeration value="BANJO"></xsd:enumeration>
+      <xsd:enumeration value="BANSURI"></xsd:enumeration>
+      <xsd:enumeration value="BARBAT"></xsd:enumeration>
+      <xsd:enumeration value="BARITONE_GUITAR"></xsd:enumeration>
+      <xsd:enumeration value="BARITONE_HORN"></xsd:enumeration>
+      <xsd:enumeration value="BARITONE_VOCALS"></xsd:enumeration>
+      <xsd:enumeration value="BAROQUE_GUITAR"></xsd:enumeration>
+      <xsd:enumeration value="BARREL_ORGAN"></xsd:enumeration>
+      <xsd:enumeration value="BASS"></xsd:enumeration>
+      <xsd:enumeration value="BASS_CLARINET"></xsd:enumeration>
+      <xsd:enumeration value="BASS_DRUM"></xsd:enumeration>
+      <xsd:enumeration value="BASS_FLUTE"></xsd:enumeration>
+      <xsd:enumeration value="BASS_GUITAR"></xsd:enumeration>
+      <xsd:enumeration value="BASS_HARMONICA"></xsd:enumeration>
+      <xsd:enumeration value="BASS_OBOE"></xsd:enumeration>
+      <xsd:enumeration value="BASS_RECORDER"></xsd:enumeration>
+      <xsd:enumeration value="BASS_SAXOPHONE"></xsd:enumeration>
+      <xsd:enumeration value="BASS_TROMBONE"></xsd:enumeration>
+      <xsd:enumeration value="BASS_TRUMPET"></xsd:enumeration>
+      <xsd:enumeration value="BASS_VOCALS"></xsd:enumeration>
+      <xsd:enumeration value="BASSET_CLARINET"></xsd:enumeration>
+      <xsd:enumeration value="BASSET_HORN"></xsd:enumeration>
+      <xsd:enumeration value="BASSOON"></xsd:enumeration>
+      <xsd:enumeration value="BATA_DRUMS"></xsd:enumeration>
+      <xsd:enumeration value="BEAT_BOXING"></xsd:enumeration>
+      <xsd:enumeration value="BELLS"></xsd:enumeration>
+      <xsd:enumeration value="BENDIR"></xsd:enumeration>
+      <xsd:enumeration value="BERIMBAU"></xsd:enumeration>
+      <xsd:enumeration value="BIWA"></xsd:enumeration>
+      <xsd:enumeration value="BONANG"></xsd:enumeration>
+      <xsd:enumeration value="BONGOS"></xsd:enumeration>
+      <xsd:enumeration value="BOUZOUKI"></xsd:enumeration>
+      <xsd:enumeration value="BUGLE"></xsd:enumeration>
+      <xsd:enumeration value="BUTTON_ACCORDION"></xsd:enumeration>
+      <xsd:enumeration value="C_MELODY_SAX"></xsd:enumeration>
+      <xsd:enumeration value="CAJON"></xsd:enumeration>
+      <xsd:enumeration value="CALLIOPE"></xsd:enumeration>
+      <xsd:enumeration value="CASTANETS"></xsd:enumeration>
+      <xsd:enumeration value="CAVAQUINHO"></xsd:enumeration>
+      <xsd:enumeration value="CAXIXI"></xsd:enumeration>
+      <xsd:enumeration value="CELESTE"></xsd:enumeration>
+      <xsd:enumeration value="CELLO"></xsd:enumeration>
+      <xsd:enumeration value="CHAMBER_ORGAN"></xsd:enumeration>
+      <xsd:enumeration value="CHAMBERLIN"></xsd:enumeration>
+      <xsd:enumeration value="CHANT_VOCALS"></xsd:enumeration>
+      <xsd:enumeration value="CHAPMAN_STICK"></xsd:enumeration>
+      <xsd:enumeration value="CHARANGO"></xsd:enumeration>
+      <xsd:enumeration value="CHEKERE"></xsd:enumeration>
+      <xsd:enumeration value="CHIMES"></xsd:enumeration>
+      <xsd:enumeration value="CHROMATIC_HARMONICA"></xsd:enumeration>
+      <xsd:enumeration value="CIMBALOM"></xsd:enumeration>
+      <xsd:enumeration value="CITTERN"></xsd:enumeration>
+      <xsd:enumeration value="CLARINET"></xsd:enumeration>
+      <xsd:enumeration value="CLASSICAL_GUITAR"></xsd:enumeration>
+      <xsd:enumeration value="CLAVES"></xsd:enumeration>
+      <xsd:enumeration value="CLAVICHORD"></xsd:enumeration>
+      <xsd:enumeration value="CLAVINET"></xsd:enumeration>
+      <xsd:enumeration value="CONCERT_HARP"></xsd:enumeration>
+      <xsd:enumeration value="CONCERTINA"></xsd:enumeration>
+      <xsd:enumeration value="CONCH_SHELLS"></xsd:enumeration>
+      <xsd:enumeration value="CONGAS"></xsd:enumeration>
+      <xsd:enumeration value="CONTRABASS"></xsd:enumeration>
+      <xsd:enumeration value="CONTRABASS_CLARINET"></xsd:enumeration>
+      <xsd:enumeration value="CONTRABASS_FLUTE"></xsd:enumeration>
+      <xsd:enumeration value="CONTRABASS_RECORDER"></xsd:enumeration>
+      <xsd:enumeration value="CONTRABASS_SARRUSOPHONE"></xsd:enumeration>
+      <xsd:enumeration value="CONTRABASS_SAXOPHONE"></xsd:enumeration>
+      <xsd:enumeration value="CONTRABASS_TROMBONE"></xsd:enumeration>
+      <xsd:enumeration value="CONTRABASSOON"></xsd:enumeration>
+      <xsd:enumeration value="CONTRALTO_CLARINET"></xsd:enumeration>
+      <xsd:enumeration value="CONTRALTO_VOCALS"></xsd:enumeration>
+      <xsd:enumeration value="CORNET"></xsd:enumeration>
+      <xsd:enumeration value="COUNTER_TENOR"></xsd:enumeration>
+      <xsd:enumeration value="COWBELL"></xsd:enumeration>
+      <xsd:enumeration value="CROTALES"></xsd:enumeration>
+      <xsd:enumeration value="CRUMHORN"></xsd:enumeration>
+      <xsd:enumeration value="CUATRO"></xsd:enumeration>
+      <xsd:enumeration value="CUESNOPHONE"></xsd:enumeration>
+      <xsd:enumeration value="CURTAL"></xsd:enumeration>
+      <xsd:enumeration value="CYMBALS"></xsd:enumeration>
+      <xsd:enumeration value="DAF"></xsd:enumeration>
+      <xsd:enumeration value="DHOL"></xsd:enumeration>
+      <xsd:enumeration value="DIDDLEY_BOW"></xsd:enumeration>
+      <xsd:enumeration value="DIDGERIDOO"></xsd:enumeration>
+      <xsd:enumeration value="DJEMBE"></xsd:enumeration>
+      <xsd:enumeration value="DOBRO_GUITAR"></xsd:enumeration>
+      <xsd:enumeration value="DOUBLE_BASS"></xsd:enumeration>
+      <xsd:enumeration value="DOUMBEK"></xsd:enumeration>
+      <xsd:enumeration value="DRUM_MACHINE"></xsd:enumeration>
+      <xsd:enumeration value="DRUMS"></xsd:enumeration>
+      <xsd:enumeration value="DUDUK"></xsd:enumeration>
+      <xsd:enumeration value="DULCIMER"></xsd:enumeration>
+      <xsd:enumeration value="E_BOW"></xsd:enumeration>
+      <xsd:enumeration value="ELECTRIC_BASS_GUITAR"></xsd:enumeration>
+      <xsd:enumeration value="ELECTRIC_CELLO"></xsd:enumeration>
+      <xsd:enumeration value="ELECTRIC_FRETLESS_GUITAR"></xsd:enumeration>
+      <xsd:enumeration value="ELECTRIC_GUITAR"></xsd:enumeration>
+      <xsd:enumeration value="ELECTRIC_PIANO"></xsd:enumeration>
+      <xsd:enumeration value="ELECTRIC_SITAR"></xsd:enumeration>
+      <xsd:enumeration value="ELECTRIC_UPRIGHT_BASS"></xsd:enumeration>
+      <xsd:enumeration value="ELECTRIC_VIOLA"></xsd:enumeration>
+      <xsd:enumeration value="ELECTRIC_VIOLIN"></xsd:enumeration>
+      <xsd:enumeration value="ELECTRONIC_VALVE_INSTRUMENT"></xsd:enumeration>
+      <xsd:enumeration value="ELECTRONIC_WIND_INSTRUMENT"></xsd:enumeration>
+      <xsd:enumeration value="ENGLISH_HORN"></xsd:enumeration>
+      <xsd:enumeration value="EUPHONIUM"></xsd:enumeration>
+      <xsd:enumeration value="FARFISA"></xsd:enumeration>
+      <xsd:enumeration value="FENDER_RHODES"></xsd:enumeration>
+      <xsd:enumeration value="FIDDLE"></xsd:enumeration>
+      <xsd:enumeration value="FIFE"></xsd:enumeration>
+      <xsd:enumeration value="FINGER_CYMBALS"></xsd:enumeration>
+      <xsd:enumeration value="FINGER_SNAPS"></xsd:enumeration>
+      <xsd:enumeration value="FLAMENCO_GUITAR"></xsd:enumeration>
+      <xsd:enumeration value="FLUGELHORN"></xsd:enumeration>
+      <xsd:enumeration value="FLUTE"></xsd:enumeration>
+      <xsd:enumeration value="FORTEPIANO"></xsd:enumeration>
+      <xsd:enumeration value="FRAME_DRUM"></xsd:enumeration>
+      <xsd:enumeration value="FRENCH_HORN"></xsd:enumeration>
+      <xsd:enumeration value="GENDER"></xsd:enumeration>
+      <xsd:enumeration value="GHATAM"></xsd:enumeration>
+      <xsd:enumeration value="GITERN"></xsd:enumeration>
+      <xsd:enumeration value="GLOCKENSPIEL"></xsd:enumeration>
+      <xsd:enumeration value="GONG"></xsd:enumeration>
+      <xsd:enumeration value="GUIRO"></xsd:enumeration>
+      <xsd:enumeration value="GUITAR"></xsd:enumeration>
+      <xsd:enumeration value="GUITARS"></xsd:enumeration>
+      <xsd:enumeration value="GUT_STRING_GUITAR"></xsd:enumeration>
+      <xsd:enumeration value="HAGHOUGE"></xsd:enumeration>
+      <xsd:enumeration value="HAMMERED_DULCIMER"></xsd:enumeration>
+      <xsd:enumeration value="HAMMOND_ORGAN"></xsd:enumeration>
+      <xsd:enumeration value="HANDCLAPS"></xsd:enumeration>
+      <xsd:enumeration value="HARDINGFELE"></xsd:enumeration>
+      <xsd:enumeration value="HARMONICA"></xsd:enumeration>
+      <xsd:enumeration value="HARMONIUM"></xsd:enumeration>
+      <xsd:enumeration value="HARMONY_VOCALS"></xsd:enumeration>
+      <xsd:enumeration value="HARP"></xsd:enumeration>
+      <xsd:enumeration value="HARPSICHORD"></xsd:enumeration>
+      <xsd:enumeration value="HORN_SECTION"></xsd:enumeration>
+      <xsd:enumeration value="HORNS"></xsd:enumeration>
+      <xsd:enumeration value="HURDY_GURDY"></xsd:enumeration>
+      <xsd:enumeration value="KALIMBA"></xsd:enumeration>
+      <xsd:enumeration value="KARKABA"></xsd:enumeration>
+      <xsd:enumeration value="KAZOO"></xsd:enumeration>
+      <xsd:enumeration value="KENDANG"></xsd:enumeration>
+      <xsd:enumeration value="KENONGKETHUK"></xsd:enumeration>
+      <xsd:enumeration value="KEYBOARD_BASS"></xsd:enumeration>
+      <xsd:enumeration value="KEYBOARDS"></xsd:enumeration>
+      <xsd:enumeration value="KEYTAR"></xsd:enumeration>
+      <xsd:enumeration value="KORA"></xsd:enumeration>
+      <xsd:enumeration value="KOTO"></xsd:enumeration>
+      <xsd:enumeration value="LAP_STEEL_GUITAR"></xsd:enumeration>
+      <xsd:enumeration value="LOW_WHISTLE"></xsd:enumeration>
+      <xsd:enumeration value="LUTE"></xsd:enumeration>
+      <xsd:enumeration value="LYRICON"></xsd:enumeration>
+      <xsd:enumeration value="MANDOCELLO"></xsd:enumeration>
+      <xsd:enumeration value="MANDOLA"></xsd:enumeration>
+      <xsd:enumeration value="MANDOLIN"></xsd:enumeration>
+      <xsd:enumeration value="MANZELLO"></xsd:enumeration>
+      <xsd:enumeration value="MARACAS"></xsd:enumeration>
+      <xsd:enumeration value="MARIMBA"></xsd:enumeration>
+      <xsd:enumeration value="MELLOPHONE"></xsd:enumeration>
+      <xsd:enumeration value="MELLOPHONIUM"></xsd:enumeration>
+      <xsd:enumeration value="MELLOTRON"></xsd:enumeration>
+      <xsd:enumeration value="MELODICA"></xsd:enumeration>
+      <xsd:enumeration value="MEZZO_SOPRANO_VOCALS"></xsd:enumeration>
+      <xsd:enumeration value="MODULAR_SYNTH"></xsd:enumeration>
+      <xsd:enumeration value="MOUTH_ORGAN"></xsd:enumeration>
+      <xsd:enumeration value="MRIDANGAM"></xsd:enumeration>
+      <xsd:enumeration value="MUSETTE"></xsd:enumeration>
+      <xsd:enumeration value="NEY"></xsd:enumeration>
+      <xsd:enumeration value="NOISES"></xsd:enumeration>
+      <xsd:enumeration value="NYLON_STRING_GUITAR"></xsd:enumeration>
+      <xsd:enumeration value="OBOE"></xsd:enumeration>
+      <xsd:enumeration value="OBOE_DAMORE"></xsd:enumeration>
+      <xsd:enumeration value="OCARINA"></xsd:enumeration>
+      <xsd:enumeration value="OMNICHORD"></xsd:enumeration>
+      <xsd:enumeration value="ONDES_MARTENOT"></xsd:enumeration>
+      <xsd:enumeration value="ORGAN"></xsd:enumeration>
+      <xsd:enumeration value="OUD"></xsd:enumeration>
+      <xsd:enumeration value="PAN_FLUTE"></xsd:enumeration>
+      <xsd:enumeration value="PANPIPES"></xsd:enumeration>
+      <xsd:enumeration value="PARLOUR_GUITAR"></xsd:enumeration>
+      <xsd:enumeration value="PEDAL_STEEL_GUITAR"></xsd:enumeration>
+      <xsd:enumeration value="PEKING"></xsd:enumeration>
+      <xsd:enumeration value="PENNY_WHISTLE"></xsd:enumeration>
+      <xsd:enumeration value="PERCUSSION"></xsd:enumeration>
+      <xsd:enumeration value="PIANO"></xsd:enumeration>
+      <xsd:enumeration value="PICCOLO"></xsd:enumeration>
+      <xsd:enumeration value="PICCOLO_BASS"></xsd:enumeration>
+      <xsd:enumeration value="PICCOLO_OBOE"></xsd:enumeration>
+      <xsd:enumeration value="PICCOLO_TRUMPET"></xsd:enumeration>
+      <xsd:enumeration value="PIKASA_GUITAR"></xsd:enumeration>
+      <xsd:enumeration value="PIPE_ORGAN"></xsd:enumeration>
+      <xsd:enumeration value="PORTUGUESE_GUITAR"></xsd:enumeration>
+      <xsd:enumeration value="PREPARED_PIANO"></xsd:enumeration>
+      <xsd:enumeration value="PSALTERY"></xsd:enumeration>
+      <xsd:enumeration value="REBAB"></xsd:enumeration>
+      <xsd:enumeration value="REBEC"></xsd:enumeration>
+      <xsd:enumeration value="RECORDER"></xsd:enumeration>
+      <xsd:enumeration value="REED_ORGAN"></xsd:enumeration>
+      <xsd:enumeration value="REQUINTO_GUITAR"></xsd:enumeration>
+      <xsd:enumeration value="RHODES_PIANO"></xsd:enumeration>
+      <xsd:enumeration value="RHYTHM_GUITAR"></xsd:enumeration>
+      <xsd:enumeration value="SACKBUT"></xsd:enumeration>
+      <xsd:enumeration value="SAMPLER"></xsd:enumeration>
+      <xsd:enumeration value="SANTOOR"></xsd:enumeration>
+      <xsd:enumeration value="SANTUR"></xsd:enumeration>
+      <xsd:enumeration value="SARANGI"></xsd:enumeration>
+      <xsd:enumeration value="SAROD"></xsd:enumeration>
+      <xsd:enumeration value="SARON"></xsd:enumeration>
+      <xsd:enumeration value="SARRUSOPHONE"></xsd:enumeration>
+      <xsd:enumeration value="SAXELLO"></xsd:enumeration>
+      <xsd:enumeration value="SAXOPHONE"></xsd:enumeration>
+      <xsd:enumeration value="SAZ"></xsd:enumeration>
+      <xsd:enumeration value="SERPENT"></xsd:enumeration>
+      <xsd:enumeration value="SHAKERS"></xsd:enumeration>
+      <xsd:enumeration value="SHAKUHACHI"></xsd:enumeration>
+      <xsd:enumeration value="SHAWM"></xsd:enumeration>
+      <xsd:enumeration value="SHEKERE"></xsd:enumeration>
+      <xsd:enumeration value="SHENAI"></xsd:enumeration>
+      <xsd:enumeration value="SITAR"></xsd:enumeration>
+      <xsd:enumeration value="SLEIGH_BELLS"></xsd:enumeration>
+      <xsd:enumeration value="SLENTHEM"></xsd:enumeration>
+      <xsd:enumeration value="SLIDE_GUITAR"></xsd:enumeration>
+      <xsd:enumeration value="SLIDE_SAXOPHONE"></xsd:enumeration>
+      <xsd:enumeration value="SLIDE_TRUMPET"></xsd:enumeration>
+      <xsd:enumeration value="SLIDE_WHISTLE"></xsd:enumeration>
+      <xsd:enumeration value="SNARE_DRUM"></xsd:enumeration>
+      <xsd:enumeration value="SOPRANINO_CLARINET"></xsd:enumeration>
+      <xsd:enumeration value="SOPRANINO_SAXOPHONE"></xsd:enumeration>
+      <xsd:enumeration value="SOPRANO"></xsd:enumeration>
+      <xsd:enumeration value="SOPRANO_CLARINET"></xsd:enumeration>
+      <xsd:enumeration value="SOPRANO_FLUTE"></xsd:enumeration>
+      <xsd:enumeration value="SOPRANO_RECORDER"></xsd:enumeration>
+      <xsd:enumeration value="SOPRANO_SAXOPHONE"></xsd:enumeration>
+      <xsd:enumeration value="SOPRANO_VIOLIN"></xsd:enumeration>
+      <xsd:enumeration value="SOPRANO_VOCALS"></xsd:enumeration>
+      <xsd:enumeration value="SOUSAPHONE"></xsd:enumeration>
+      <xsd:enumeration value="SPANISH_GUITAR"></xsd:enumeration>
+      <xsd:enumeration value="SPINET"></xsd:enumeration>
+      <xsd:enumeration value="SPOONS"></xsd:enumeration>
+      <xsd:enumeration value="STEEL_DRUMS"></xsd:enumeration>
+      <xsd:enumeration value="STRINGS"></xsd:enumeration>
+      <xsd:enumeration value="STRITCH"></xsd:enumeration>
+      <xsd:enumeration value="SURDO"></xsd:enumeration>
+      <xsd:enumeration value="SYNCLAVIER"></xsd:enumeration>
+      <xsd:enumeration value="SYNTHESIZER"></xsd:enumeration>
+      <xsd:enumeration value="TABLA"></xsd:enumeration>
+      <xsd:enumeration value="TABOR_PIPE"></xsd:enumeration>
+      <xsd:enumeration value="TACK_PIANO"></xsd:enumeration>
+      <xsd:enumeration value="TALKBOX"></xsd:enumeration>
+      <xsd:enumeration value="TALKING_DRUM"></xsd:enumeration>
+      <xsd:enumeration value="TAMBORIM"></xsd:enumeration>
+      <xsd:enumeration value="TAMBOURA"></xsd:enumeration>
+      <xsd:enumeration value="TAMBOURINE"></xsd:enumeration>
+      <xsd:enumeration value="TANPURA"></xsd:enumeration>
+      <xsd:enumeration value="TAROGATO"></xsd:enumeration>
+      <xsd:enumeration value="TEMPLE_BLOCKS"></xsd:enumeration>
+      <xsd:enumeration value="TENOR_BANJO"></xsd:enumeration>
+      <xsd:enumeration value="TENOR_DRUM"></xsd:enumeration>
+      <xsd:enumeration value="TENOR_GUITAR"></xsd:enumeration>
+      <xsd:enumeration value="TENOR_HORN"></xsd:enumeration>
+      <xsd:enumeration value="TENOR_RECORDER"></xsd:enumeration>
+      <xsd:enumeration value="TENOR_SAXOPHONE"></xsd:enumeration>
+      <xsd:enumeration value="TENOR_TROMBONE"></xsd:enumeration>
+      <xsd:enumeration value="TENOR_VIOLIN"></xsd:enumeration>
+      <xsd:enumeration value="TENOR_VOCALS"></xsd:enumeration>
+      <xsd:enumeration value="THAVIL"></xsd:enumeration>
+      <xsd:enumeration value="THEORBO"></xsd:enumeration>
+      <xsd:enumeration value="THEREMIN"></xsd:enumeration>
+      <xsd:enumeration value="TIMBALES"></xsd:enumeration>
+      <xsd:enumeration value="TIMPANI"></xsd:enumeration>
+      <xsd:enumeration value="TIN_WHISTLE"></xsd:enumeration>
+      <xsd:enumeration value="TOY_PIANO"></xsd:enumeration>
+      <xsd:enumeration value="TRES"></xsd:enumeration>
+      <xsd:enumeration value="TRIANGLE"></xsd:enumeration>
+      <xsd:enumeration value="TROMBONE"></xsd:enumeration>
+      <xsd:enumeration value="TROMBONIUM"></xsd:enumeration>
+      <xsd:enumeration value="TRUMPET"></xsd:enumeration>
+      <xsd:enumeration value="TUBA"></xsd:enumeration>
+      <xsd:enumeration value="TUBULAR_BELLS"></xsd:enumeration>
+      <xsd:enumeration value="TURNTABLE"></xsd:enumeration>
+      <xsd:enumeration value="UDU"></xsd:enumeration>
+      <xsd:enumeration value="UILLEANN_PIPES"></xsd:enumeration>
+      <xsd:enumeration value="UKULELE"></xsd:enumeration>
+      <xsd:enumeration value="UPRIGHT_PIANO"></xsd:enumeration>
+      <xsd:enumeration value="VALVE_TROMBONE"></xsd:enumeration>
+      <xsd:enumeration value="VEENA"></xsd:enumeration>
+      <xsd:enumeration value="VIBRAPHONE"></xsd:enumeration>
+      <xsd:enumeration value="VIBRASLAP"></xsd:enumeration>
+      <xsd:enumeration value="VIELLE"></xsd:enumeration>
+      <xsd:enumeration value="VIOL"></xsd:enumeration>
+      <xsd:enumeration value="VIOLA"></xsd:enumeration>
+      <xsd:enumeration value="VIOLA_DA_GAMBA"></xsd:enumeration>
+      <xsd:enumeration value="VIOLIN"></xsd:enumeration>
+      <xsd:enumeration value="VIOLONCELLO"></xsd:enumeration>
+      <xsd:enumeration value="VOCALS"></xsd:enumeration>
+      <xsd:enumeration value="VOCODER"></xsd:enumeration>
+      <xsd:enumeration value="WASHBOARD"></xsd:enumeration>
+      <xsd:enumeration value="WHISTLE"></xsd:enumeration>
+      <xsd:enumeration value="WOOD_BLOCK"></xsd:enumeration>
+      <xsd:enumeration value="WOOD_FLUTE"></xsd:enumeration>
+      <xsd:enumeration value="WURLITZER"></xsd:enumeration>
+      <xsd:enumeration value="XYLOPHONE"></xsd:enumeration>
+      <xsd:enumeration value="ZARB"></xsd:enumeration>
+      <xsd:enumeration value="ZITHER"></xsd:enumeration>
+    </xsd:restriction>
+  </xsd:simpleType>
+</xsd:schema>
